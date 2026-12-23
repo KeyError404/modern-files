@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مبادئ التسويق - 50 سؤال صح وغلط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #1a1f2b;
+    --bg-card: #232937;
+    --bg-card-alt: #262d3d;
+    --accent-teal: #4fd1c5;
+    --accent-gold: #f6c343;
+    --accent-gold-bg: rgba(246, 195, 67, 0.16);
+    --accent-gold-border: #f6c343;
+    --text-main: #e8ecf1;
+    --text-soft: #a8b2c3;
+    --q-color: #7ecbff;
+    --a-color: #d6dbe5;
+    --section-grad-1: #2c3654;
+    --section-grad-2: #1a1f2b;
+    --note-bg: rgba(79, 209, 197, 0.1);
+    --note-border: #4fd1c5;
+    --divider: #343c4f;
+    --shadow: rgba(0,0,0,0.35);
+    --header-h: 64px;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 14px + env(safe-area-inset-top, 0px));
+  }
+
+  body {
+    background: linear-gradient(160deg, #161b26 0%, #1a1f2b 50%, #181d28 100%);
+    color: var(--text-main);
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    line-height: 1.9;
+    padding: 0;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ===== STICKY HEADER ===== */
+  .top-header {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    right: 0;
+    left: 0;
+    height: var(--header-h);
+    z-index: 100;
+    background: linear-gradient(135deg, #232a3e 0%, #1b2130 100%);
+    border-bottom: 1px solid var(--divider);
+    box-shadow: 0 4px 16px var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 101;
+    background: #1b2130;
+  }
+
+  .top-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-header .brand .logo {
+    font-size: 1.4rem;
+  }
+  .top-header .brand h1 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.3px;
+  }
+  .top-header .brand span.sub {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-switch {
+    display: flex;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-soft);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--accent-teal);
+    color: #10231f;
+  }
+
+  /* ===== QUIZ SCORE BAR ===== */
+  .quiz-scorebar {
+    position: fixed;
+    top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    right: 0;
+    left: 0;
+    z-index: 95;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #1b2130;
+    border-bottom: 1px solid var(--divider);
+    padding: 10px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .score-correct { color: #68d391; }
+  .score-wrong { color: #fc8181; }
+  .score-total { color: var(--text-soft); }
+
+  /* push content down when score bar is visible */
+  #quizView .container {
+    padding-top: calc(var(--header-h) + 54px + 24px);
+  }
+
+  /* ===== QUIZ CARDS ===== */
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .quiz-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .quiz-q-text {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: var(--q-color);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: right;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--divider);
+    color: var(--a-color);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent-teal);
+  }
+  .quiz-opt:disabled {
+    cursor: default;
+  }
+  .quiz-opt.opt-correct {
+    background: rgba(104, 211, 145, 0.18);
+    border-color: #68d391;
+    color: #9ae6b4;
+  }
+  .quiz-opt.opt-wrong {
+    background: rgba(252, 129, 129, 0.18);
+    border-color: #fc8181;
+    color: #feb2b2;
+  }
+  .opt-mark {
+    font-weight: 900;
+  }
+
+  .hamburger-btn {
+    background: rgba(79,209,197,0.1);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-teal);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .hamburger-btn.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger-btn.open span:nth-child(2) { opacity: 0; }
+  .hamburger-btn.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ===== TOC DRAWER ===== */
+  .toc-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toc-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .toc-drawer {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    max-width: 82vw;
+    height: 100%;
+    background: var(--bg-card);
+    z-index: 151;
+    box-shadow: -8px 0 24px rgba(0,0,0,0.4);
+    transition: right 0.3s ease;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 20px;
+    overflow-y: auto;
+    border-left: 1px solid var(--divider);
+  }
+  .toc-drawer.show {
+    right: 0;
+  }
+
+  .toc-drawer h3 {
+    font-family: 'Cairo', sans-serif;
+    color: var(--accent-teal);
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toc-close {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+  }
+
+  .toc-drawer ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toc-drawer a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+    border: 1px solid transparent;
+  }
+  .toc-drawer a:hover, .toc-drawer a:active {
+    background: rgba(79,209,197,0.12);
+    color: var(--accent-teal);
+    border-color: var(--divider);
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 24px) 18px 60px;
+  }
+
+  /* ===== INTRO BANNER (under header, replaces old big header) ===== */
+  .intro-banner {
+    text-align: center;
+    padding: 22px 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #2a3350 0%, #1e2436 100%);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px var(--shadow);
+    border: 1px solid var(--divider);
+  }
+  .intro-banner p {
+    color: var(--text-soft);
+    font-size: 0.98rem;
+  }
+
+  /* ===== SECTION ===== */
+  .qa-section {
+    margin-bottom: 44px;
+    scroll-margin-top: calc(var(--header-h) + 14px);
+  }
+
+  .section-title {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #fff;
+    background: linear-gradient(90deg, var(--section-grad-1), var(--section-grad-2));
+    padding: 15px 20px;
+    border-radius: 14px;
+    margin-bottom: 0;
+    border-right: 6px solid var(--accent-gold);
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+
+  .section-title span.icon {
+    color: var(--accent-gold);
+    margin-left: 8px;
+  }
+
+  /* ===== SECTION CARD (single card holding all Q&A for the section) ===== */
+  .section-card {
+    background: var(--bg-card);
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--divider);
+    border-top: none;
+    box-shadow: 0 4px 12px var(--shadow);
+    overflow: hidden;
+  }
+
+  .qa-item {
+    padding: 18px 22px;
+    border-bottom: 1px dashed var(--divider);
+  }
+  .qa-item:last-child {
+    border-bottom: none;
+  }
+  .qa-item:nth-child(even) {
+    background: var(--bg-card-alt);
+  }
+
+  .q-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .q-badge {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #3a6ea5, #2c5282);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 11px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .q-text {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: var(--q-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .a-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-right: 4px;
+    flex-wrap: wrap;
+  }
+  .a-badge {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #2f855a, #276749);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 11px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .a-text {
+    color: var(--a-color);
+    font-size: 0.98rem;
+    line-height: 1.85;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  mark {
+    background: var(--accent-gold-bg);
+    color: var(--accent-gold);
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border-bottom: 2px solid var(--accent-gold-border);
+  }
+
+  /* ===== NOTE BUTTON ===== */
+  .note-btn {
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
+    color: var(--accent-teal);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
+    align-self: center;
+  }
+  .note-btn:hover {
+    background: rgba(79,209,197,0.22);
+    transform: translateY(-1px);
+  }
+
+  /* ===== NOTE MODAL ===== */
+  .note-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .note-modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .note-modal {
+    background: var(--bg-card);
+    border: 1px solid var(--note-border);
+    border-radius: 16px;
+    padding: 24px 24px 20px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    transform: scale(0.95);
+    transition: transform 0.2s;
+  }
+  .note-modal-overlay.show .note-modal {
+    transform: scale(1);
+  }
+  .note-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .note-modal-header h4 {
+    font-family: 'Cairo', sans-serif;
+    color: var(--accent-teal);
+    font-size: 1.05rem;
+  }
+  .note-modal-close {
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: var(--text-soft);
+    font-size: 1.2rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .note-modal-body {
+    color: #bfe9e4;
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+  .note-modal-body b {
+    color: var(--accent-gold);
+  }
+
+  /* footer */
+  .footer-note {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+  }
+
+  @media (max-width: 560px) {
+    .section-title { font-size: 1.1rem; padding: 12px 16px; }
+    .q-text, .a-text { font-size: 0.93rem; }
+    .qa-item { padding: 15px 16px; }
+    .top-header .brand h1 { font-size: 1rem; }
+    .top-header .brand .sub { display: none; }
+    .mode-btn { font-size: 0.74rem; padding: 6px 8px; }
+    .quiz-scorebar { font-size: 0.78rem; gap: 10px; }
+    .quiz-q-text { font-size: 0.93rem; }
+    .quiz-opt { font-size: 0.88rem; padding: 9px 12px; }
+  }
+  @media (max-width: 400px) {
+    .top-header .brand h1 { font-size: 0.85rem; }
+    .top-header .brand .logo { font-size: 1.1rem; }
+    .header-right { gap: 6px; }
+    .mode-switch { padding: 2px; }
+    .mode-btn { padding: 6px 7px; font-size: 0.7rem; }
+    .hamburger-btn { width: 36px; height: 36px; }
+  }
+
+  .why{margin-top:10px;color:var(--a-color);background:var(--note-bg);border:1px solid var(--note-border);border-radius:10px;padding:8px 14px}
+  .why[hidden]{display:none}
+  .reset{display:block;margin:0 auto;}
+  [id^="qsec"]{scroll-margin-top:calc(var(--header-h) + 64px)}
+</style>
+</head>
+<body>
+<header class="top-header">
+ <div class="brand"><span class="logo">📘</span><div><h1>مبادئ التسويق</h1><span class="sub">50 سؤال صح وغلط</span></div></div>
+ <div class="header-right">
+  <div class="mode-switch"><button class="mode-btn" id="mS" onclick="view(false)">محلول</button><button class="mode-btn active" id="mQ" onclick="view(true)">اختبار</button></div>
+  <button class="hamburger-btn" id="hamburgerBtn" onclick="drawer()" aria-label="الفهرس"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<div class="quiz-scorebar" id="bar" style="display:flex">
+ <span class="score-correct">✔ صح: <b id="ok">0</b></span><span class="score-wrong">✘ غلط: <b id="no">0</b></span><span class="score-total">من أصل <b>50</b></span>
+</div>
+<div class="toc-overlay" id="tocOverlay" onclick="closeDrawer()"></div>
+<nav class="toc-drawer" id="tocDrawer"><h3>🧭 الفهرس <button class="toc-close" onclick="closeDrawer()">✕</button></h3><ul><li><a href="#sec1" onclick="closeDrawer()">① مقدمة في التسويق</a></li><li><a href="#sec2" onclick="closeDrawer()">② المفاهيم الموجهة للأنشطة التسويقية</a></li><li><a href="#sec3" onclick="closeDrawer()">③ اتخاذ القرارات</a></li><li><a href="#sec4" onclick="closeDrawer()">④ التسعير</a></li><li><a href="#sec5" onclick="closeDrawer()">⑤ التوزيع وقنواته</a></li><li><a href="#sec6" onclick="closeDrawer()">⑥ الترويج</a></li><li><a href="#sec7" onclick="closeDrawer()">⑦ المنتج ودورة حياته</a></li></ul></nav>
+<div id="studyView" style="display:none"><div class="container"><section class="qa-section" id="sec1"><h2 class="section-title"><span class="icon">①</span> مقدمة في التسويق</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س1</span><span class="q-text">التمويل والتسويق والإنتاج والموارد البشرية هي الأنشطة الإدارية للمنظمة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هذه هي الأنشطة الوظيفية، أما الإدارية فمنها التخطيط والتنظيم والتوجيه والرقابة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س2</span><span class="q-text">البقاء والاستمرارية والنمو من الأهداف الرئيسية للمنظمة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — أما رضا العملاء والعاملين والربح والجودة فأهداف فرعية.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س3</span><span class="q-text">ينتهي دور التسويق بمجرد إتمام بيع السلعة للمستهلك.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يمتد التسويق إلى ما بعد البيع.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س4</span><span class="q-text">قد يبدأ النشاط التسويقي قبل إنتاج السلعة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ويستمر أيضًا بعد الإنتاج.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س5</span><span class="q-text">أضاف تعريف الجمعية الأمريكية للتسويق عام 1980 «الأفكار» إلى السلع والخدمات.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — تعريف 1960 اقتصر على السلع والخدمات.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س6</span><span class="q-text">المفهوم الحديث للتسويق يقتصر على تبادل السلع والخدمات والأفكار فقط.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يشمل أيضًا المعلومات والأشخاص والأحداث.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س7</span><span class="q-text">الطلب هو رغبة تصاحبها قدرة على الشراء.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — الحاجة أساسية، والرغبة اختيار أو كمالية.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س8</span><span class="q-text">يمكن أن تكتمل العملية التسويقية دون حدوث تبادل.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — لا تكتمل دون تبادل يقدم فيه كل طرف قيمة للآخر.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س9</span><span class="q-text">المنفعة المكانية والزمنية ومنفعة الحيازة من المنافع التي يخلقها التسويق.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومنها أيضًا المنفعة الإدراكية ومنفعة القيم.</span></div></div></div></section><section class="qa-section" id="sec2"><h2 class="section-title"><span class="icon">②</span> المفاهيم الموجهة للأنشطة التسويقية</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س10</span><span class="q-text">يركز التوجيه بالإنتاج على كفاءة الإنتاج والتوزيع وخفض التكاليف.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — لتوفير المنتجات بكميات كبيرة وأسعار محتملة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س11</span><span class="q-text">يقوم التوجيه بالمنتج على تقديم أقل سعر ممكن حتى على حساب الجودة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يركز على أعلى جودة ممكنة بسعر يتفق معها.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س12</span><span class="q-text">يعتمد المفهوم البيعي على جهود بيعية وترويجية كبيرة لتصريف ما أنتجته المنظمة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — فهو يبدأ بما تم إنتاجه.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س13</span><span class="q-text">يبدأ المفهوم التسويقي من المصنع ثم يبحث عن مشترين.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يبدأ من السوق المستهدف واحتياجات العميل.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س14</span><span class="q-text">يراعي التسويق الاجتماعي مصلحة المجتمع مع مصلحة المنظمة والمستهلك.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — إلى جانب إشباع حاجات ورغبات العملاء.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س15</span><span class="q-text">عناصر المزيج التسويقي هي: المنتج والسعر والترويج والتمويل.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — العنصر الرابع هو التوزيع وليس التمويل.</span></div></div></div></section><section class="qa-section" id="sec3"><h2 class="section-title"><span class="icon">③</span> اتخاذ القرارات</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س16</span><span class="q-text">يمكن أن يوجد قرار حتى لو لم يكن أمام المدير سوى حل واحد.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — من أركان القرار وجود بدائل وحرية الاختيار وهدف.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س17</span><span class="q-text">صنع القرار يشمل تشخيص المشكلة وجمع البيانات وتطوير البدائل وتقييمها.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — وينتهي بالتوصية بأفضل بديل.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س18</span><span class="q-text">ينتهي اتخاذ القرار عند اختيار البديل دون الحاجة إلى متابعة تنفيذه.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يتبع الاختيار تنفيذ وتقييم للتنفيذ.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س19</span><span class="q-text">تساعد نظرية القرار المديرين على تحليل المواقف والبدائل والنواتج.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — وتقدم أساليب رشيدة لاختيار البديل المناسب.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س20</span><span class="q-text">العصف الذهني من الأساليب الكمية لاتخاذ القرار.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هو من الأساليب التقليدية غير الكمية.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س21</span><span class="q-text">شجرة القرارات ونظرية المباريات من الأساليب الكمية.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومعها بحوث العمليات ونظرية الاحتمالات.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س22</span><span class="q-text">تُستخدم القرارات المبرمجة لمواجهة المشكلات الجديدة غير الروتينية.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هي للمشكلات الروتينية، اعتمادًا على حلول سابقة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س23</span><span class="q-text">تنقسم بيئة القرار حسب درجة اليقين إلى: تأكد تام، وعدم تأكد، ومخاطرة، وصراع.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — هذه هي الأنواع الأربعة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س24</span><span class="q-text">الأزمة موقف روتيني متوقع يمكن التعامل معه دون استعجال.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هي موقف حرج غير متوقع يتطلب تدخلًا سريعًا.</span></div></div></div></section><section class="qa-section" id="sec4"><h2 class="section-title"><span class="icon">④</span> التسعير</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س25</span><span class="q-text">السعر هو عملية تحديد القيمة المناسبة للسلعة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هذا هو التسعير، أما السعر فهو القيمة التي يتحملها المستهلك.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س26</span><span class="q-text">لا يمكن أبدًا بيع المنتج بأقل من تكلفته الكلية.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — قد يحدث لفترة محدودة، لمنافسة أو تدفق نقدي أو حصة سوقية.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س27</span><span class="q-text">يميل السعر إلى الانخفاض في سوق المنافسة الكاملة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — أما في الاحتكار فقد يرتفع لضعف المنافسة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س28</span><span class="q-text">مرونة الطلب السعرية هي درجة حساسية الطلب للتغير في السعر.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — وتقاس بمعامل المرونة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س29</span><span class="q-text">الإعلان عن سعر منخفض لسلعة غير متاحة يعد تصرفًا أخلاقيًا مقبولًا.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هو تضليل للمستهلك.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س30</span><span class="q-text">السعر هو العنصر الوحيد في المزيج التسويقي الذي يولد الإيرادات.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — وهو كذلك أكثر العناصر مرونة في التعديل.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س31</span><span class="q-text">تناسب استراتيجية كشط السوق المنتجات الجديدة ذات المزايا الفريدة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — تبدأ بسعر مرتفع ثم يخفض تدريجيًا.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س32</span><span class="q-text">تنجح استراتيجية اختراق السوق عندما يكون الطلب غير مرن.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — تحتاج طلبًا مرنًا ووفورات حجم وبطء تغير تكنولوجي.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س33</span><span class="q-text">بيع السلعة نفسها بسعرين مختلفين حسب المكان أو الزمن يسمى تمييزًا سعريًا.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومن أسسه أيضًا المستهلك ومواصفات المنتج.</span></div></div></div></section><section class="qa-section" id="sec5"><h2 class="section-title"><span class="icon">⑤</span> التوزيع وقنواته</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س34</span><span class="q-text">تقتصر قناة التوزيع على التدفق المادي للسلع فقط.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — تشمل تدفقات الملكية والدفع والمعلومات والترويج أيضًا.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س35</span><span class="q-text">يناسب التوزيع الشامل السلع الميسرة منخفضة السعر.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ويتم عبر أكبر عدد مناسب من المنافذ.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س36</span><span class="q-text">يناسب التوزيع الانتقائي السلع التي تحتاج معرفة متخصصة وخدمات ما بعد البيع.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — مثل السلع المعمرة وسلع التسوق.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س37</span><span class="q-text">في التوزيع الوحيد يُسمح للموزع ببيع السلع المنافسة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يُشترط عليه عدم بيعها.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س38</span><span class="q-text">البيع عن طريق السمسار يعد من التوزيع المباشر.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هو توزيع غير مباشر لوجود وسيط.</span></div></div></div></section><section class="qa-section" id="sec6"><h2 class="section-title"><span class="icon">⑥</span> الترويج</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س39</span><span class="q-text">تتلخص أهداف الترويج في التعريف والإقناع والتذكير.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — وهي موجهة للجمهور المستهدف.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س40</span><span class="q-text">الإعلان اتصال شخصي مجاني بين البائع والمشتري.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — الإعلان اتصال غير شخصي مدفوع القيمة.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س41</span><span class="q-text">تتحكم المنظمة تحكمًا كاملًا فيما يُنشر عنها من خلال «النشر».</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — النشر دون أجر، ولا تتحكم المنظمة فيه بالكامل.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س42</span><span class="q-text">من مشكلات البيع الشخصي ارتفاع تكلفته وصعوبة اختيار المندوبين.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومن مميزاته المرونة وبناء العلاقات.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س43</span><span class="q-text">تبدأ استراتيجية الجذب من المنتج بتقديم حوافز للوسطاء.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هذه استراتيجية الدفع، أما الجذب فيبدأ من المستهلك النهائي.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س44</span><span class="q-text">يناسب الإيحاء (البيع الناعم) غالبًا المنتجات الفاخرة أو المعمرة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — لأنه يقوم على الإقناع الهادئ وبناء الثقة.</span></div></div></div></section><section class="qa-section" id="sec7"><h2 class="section-title"><span class="icon">⑦</span> المنتج ودورة حياته</h2><div class="section-card"><div class="qa-item"><div class="q-line"><span class="q-badge">س45</span><span class="q-text">المنتج هو الشيء المادي الملموس فقط.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — قد يكون ملموسًا أو غير ملموس، كالخدمة والفكرة والشخص والمكان.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س46</span><span class="q-text">المواد الخام ومهمات التشغيل من السلع الصناعية.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومنها أيضًا الأجزاء والتجهيزات والآلات.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س47</span><span class="q-text">يكون الربح في أعلى مستوياته خلال مرحلة التقديم.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — يكون في أدنى مستوياته لعدم انتشار المنتج بعد.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س48</span><span class="q-text">السعر المرتفع مع الترويج المنخفض يسمى كشط السوق البطيء.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومع الترويج المكثف يسمى الكشط السريع.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س49</span><span class="q-text">البحث عن شرائح جديدة من العملاء في مرحلة النمو يعد تعديلًا للمنتج.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>غلط ✘</mark> — هو تعديل للسوق.</span></div></div><div class="qa-item"><div class="q-line"><span class="q-badge">س50</span><span class="q-text">من استراتيجيات مرحلة الانحدار التركيز على الأسواق القوية وإهمال الضعيفة.</span></div><div class="a-line"><span class="a-badge">ج</span><span class="a-text"><mark>صح ✔</mark> — ومنها أيضًا الاستمرار أو إنهاء المنتج.</span></div></div></div></section></div></div>
+<div id="quizView"><div class="container"><section class="qa-section" id="qsec1"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">①</span> مقدمة في التسويق</h2><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س1</span><span class="quiz-q-text">التمويل والتسويق والإنتاج والموارد البشرية هي الأنشطة الإدارية للمنظمة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هذه هي الأنشطة الوظيفية، أما الإدارية فمنها التخطيط والتنظيم والتوجيه والرقابة.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س2</span><span class="quiz-q-text">البقاء والاستمرارية والنمو من الأهداف الرئيسية للمنظمة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 أما رضا العملاء والعاملين والربح والجودة فأهداف فرعية.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س3</span><span class="quiz-q-text">ينتهي دور التسويق بمجرد إتمام بيع السلعة للمستهلك.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يمتد التسويق إلى ما بعد البيع.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س4</span><span class="quiz-q-text">قد يبدأ النشاط التسويقي قبل إنتاج السلعة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ويستمر أيضًا بعد الإنتاج.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س5</span><span class="quiz-q-text">أضاف تعريف الجمعية الأمريكية للتسويق عام 1980 «الأفكار» إلى السلع والخدمات.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 تعريف 1960 اقتصر على السلع والخدمات.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س6</span><span class="quiz-q-text">المفهوم الحديث للتسويق يقتصر على تبادل السلع والخدمات والأفكار فقط.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يشمل أيضًا المعلومات والأشخاص والأحداث.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س7</span><span class="quiz-q-text">الطلب هو رغبة تصاحبها قدرة على الشراء.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 الحاجة أساسية، والرغبة اختيار أو كمالية.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س8</span><span class="quiz-q-text">يمكن أن تكتمل العملية التسويقية دون حدوث تبادل.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 لا تكتمل دون تبادل يقدم فيه كل طرف قيمة للآخر.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س9</span><span class="quiz-q-text">المنفعة المكانية والزمنية ومنفعة الحيازة من المنافع التي يخلقها التسويق.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومنها أيضًا المنفعة الإدراكية ومنفعة القيم.</div></div></section><section class="qa-section" id="qsec2"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">②</span> المفاهيم الموجهة للأنشطة التسويقية</h2><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س10</span><span class="quiz-q-text">يركز التوجيه بالإنتاج على كفاءة الإنتاج والتوزيع وخفض التكاليف.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 لتوفير المنتجات بكميات كبيرة وأسعار محتملة.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س11</span><span class="quiz-q-text">يقوم التوجيه بالمنتج على تقديم أقل سعر ممكن حتى على حساب الجودة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يركز على أعلى جودة ممكنة بسعر يتفق معها.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س12</span><span class="quiz-q-text">يعتمد المفهوم البيعي على جهود بيعية وترويجية كبيرة لتصريف ما أنتجته المنظمة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 فهو يبدأ بما تم إنتاجه.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س13</span><span class="quiz-q-text">يبدأ المفهوم التسويقي من المصنع ثم يبحث عن مشترين.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يبدأ من السوق المستهدف واحتياجات العميل.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س14</span><span class="quiz-q-text">يراعي التسويق الاجتماعي مصلحة المجتمع مع مصلحة المنظمة والمستهلك.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 إلى جانب إشباع حاجات ورغبات العملاء.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س15</span><span class="quiz-q-text">عناصر المزيج التسويقي هي: المنتج والسعر والترويج والتمويل.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 العنصر الرابع هو التوزيع وليس التمويل.</div></div></section><section class="qa-section" id="qsec3"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">③</span> اتخاذ القرارات</h2><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س16</span><span class="quiz-q-text">يمكن أن يوجد قرار حتى لو لم يكن أمام المدير سوى حل واحد.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 من أركان القرار وجود بدائل وحرية الاختيار وهدف.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س17</span><span class="quiz-q-text">صنع القرار يشمل تشخيص المشكلة وجمع البيانات وتطوير البدائل وتقييمها.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 وينتهي بالتوصية بأفضل بديل.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س18</span><span class="quiz-q-text">ينتهي اتخاذ القرار عند اختيار البديل دون الحاجة إلى متابعة تنفيذه.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يتبع الاختيار تنفيذ وتقييم للتنفيذ.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س19</span><span class="quiz-q-text">تساعد نظرية القرار المديرين على تحليل المواقف والبدائل والنواتج.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 وتقدم أساليب رشيدة لاختيار البديل المناسب.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س20</span><span class="quiz-q-text">العصف الذهني من الأساليب الكمية لاتخاذ القرار.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هو من الأساليب التقليدية غير الكمية.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س21</span><span class="quiz-q-text">شجرة القرارات ونظرية المباريات من الأساليب الكمية.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومعها بحوث العمليات ونظرية الاحتمالات.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س22</span><span class="quiz-q-text">تُستخدم القرارات المبرمجة لمواجهة المشكلات الجديدة غير الروتينية.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هي للمشكلات الروتينية، اعتمادًا على حلول سابقة.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س23</span><span class="quiz-q-text">تنقسم بيئة القرار حسب درجة اليقين إلى: تأكد تام، وعدم تأكد، ومخاطرة، وصراع.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هذه هي الأنواع الأربعة.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س24</span><span class="quiz-q-text">الأزمة موقف روتيني متوقع يمكن التعامل معه دون استعجال.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هي موقف حرج غير متوقع يتطلب تدخلًا سريعًا.</div></div></section><section class="qa-section" id="qsec4"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">④</span> التسعير</h2><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س25</span><span class="quiz-q-text">السعر هو عملية تحديد القيمة المناسبة للسلعة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هذا هو التسعير، أما السعر فهو القيمة التي يتحملها المستهلك.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س26</span><span class="quiz-q-text">لا يمكن أبدًا بيع المنتج بأقل من تكلفته الكلية.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 قد يحدث لفترة محدودة، لمنافسة أو تدفق نقدي أو حصة سوقية.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س27</span><span class="quiz-q-text">يميل السعر إلى الانخفاض في سوق المنافسة الكاملة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 أما في الاحتكار فقد يرتفع لضعف المنافسة.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س28</span><span class="quiz-q-text">مرونة الطلب السعرية هي درجة حساسية الطلب للتغير في السعر.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 وتقاس بمعامل المرونة.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س29</span><span class="quiz-q-text">الإعلان عن سعر منخفض لسلعة غير متاحة يعد تصرفًا أخلاقيًا مقبولًا.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هو تضليل للمستهلك.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س30</span><span class="quiz-q-text">السعر هو العنصر الوحيد في المزيج التسويقي الذي يولد الإيرادات.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 وهو كذلك أكثر العناصر مرونة في التعديل.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س31</span><span class="quiz-q-text">تناسب استراتيجية كشط السوق المنتجات الجديدة ذات المزايا الفريدة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 تبدأ بسعر مرتفع ثم يخفض تدريجيًا.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س32</span><span class="quiz-q-text">تنجح استراتيجية اختراق السوق عندما يكون الطلب غير مرن.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 تحتاج طلبًا مرنًا ووفورات حجم وبطء تغير تكنولوجي.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س33</span><span class="quiz-q-text">بيع السلعة نفسها بسعرين مختلفين حسب المكان أو الزمن يسمى تمييزًا سعريًا.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومن أسسه أيضًا المستهلك ومواصفات المنتج.</div></div></section><section class="qa-section" id="qsec5"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">⑤</span> التوزيع وقنواته</h2><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س34</span><span class="quiz-q-text">تقتصر قناة التوزيع على التدفق المادي للسلع فقط.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 تشمل تدفقات الملكية والدفع والمعلومات والترويج أيضًا.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س35</span><span class="quiz-q-text">يناسب التوزيع الشامل السلع الميسرة منخفضة السعر.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ويتم عبر أكبر عدد مناسب من المنافذ.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س36</span><span class="quiz-q-text">يناسب التوزيع الانتقائي السلع التي تحتاج معرفة متخصصة وخدمات ما بعد البيع.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 مثل السلع المعمرة وسلع التسوق.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س37</span><span class="quiz-q-text">في التوزيع الوحيد يُسمح للموزع ببيع السلع المنافسة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يُشترط عليه عدم بيعها.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س38</span><span class="quiz-q-text">البيع عن طريق السمسار يعد من التوزيع المباشر.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هو توزيع غير مباشر لوجود وسيط.</div></div></section><section class="qa-section" id="qsec6"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">⑥</span> الترويج</h2><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س39</span><span class="quiz-q-text">تتلخص أهداف الترويج في التعريف والإقناع والتذكير.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 وهي موجهة للجمهور المستهدف.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س40</span><span class="quiz-q-text">الإعلان اتصال شخصي مجاني بين البائع والمشتري.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 الإعلان اتصال غير شخصي مدفوع القيمة.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س41</span><span class="quiz-q-text">تتحكم المنظمة تحكمًا كاملًا فيما يُنشر عنها من خلال «النشر».</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 النشر دون أجر، ولا تتحكم المنظمة فيه بالكامل.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س42</span><span class="quiz-q-text">من مشكلات البيع الشخصي ارتفاع تكلفته وصعوبة اختيار المندوبين.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومن مميزاته المرونة وبناء العلاقات.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س43</span><span class="quiz-q-text">تبدأ استراتيجية الجذب من المنتج بتقديم حوافز للوسطاء.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هذه استراتيجية الدفع، أما الجذب فيبدأ من المستهلك النهائي.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س44</span><span class="quiz-q-text">يناسب الإيحاء (البيع الناعم) غالبًا المنتجات الفاخرة أو المعمرة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 لأنه يقوم على الإقناع الهادئ وبناء الثقة.</div></div></section><section class="qa-section" id="qsec7"><h2 class="section-title" style="border-radius:14px;margin-bottom:14px"><span class="icon">⑦</span> المنتج ودورة حياته</h2><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س45</span><span class="quiz-q-text">المنتج هو الشيء المادي الملموس فقط.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 قد يكون ملموسًا أو غير ملموس، كالخدمة والفكرة والشخص والمكان.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س46</span><span class="quiz-q-text">المواد الخام ومهمات التشغيل من السلع الصناعية.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومنها أيضًا الأجزاء والتجهيزات والآلات.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س47</span><span class="quiz-q-text">يكون الربح في أعلى مستوياته خلال مرحلة التقديم.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 يكون في أدنى مستوياته لعدم انتشار المنتج بعد.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س48</span><span class="quiz-q-text">السعر المرتفع مع الترويج المنخفض يسمى كشط السوق البطيء.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومع الترويج المكثف يسمى الكشط السريع.</div></div><div class="quiz-card" data-t="0"><div class="quiz-q"><span class="q-badge">س49</span><span class="quiz-q-text">البحث عن شرائح جديدة من العملاء في مرحلة النمو يعد تعديلًا للمنتج.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 هو تعديل للسوق.</div></div><div class="quiz-card" data-t="1"><div class="quiz-q"><span class="q-badge">س50</span><span class="quiz-q-text">من استراتيجيات مرحلة الانحدار التركيز على الأسواق القوية وإهمال الضعيفة.</span></div><div class="quiz-opts"><button class="quiz-opt" data-v="1">صح</button><button class="quiz-opt" data-v="0">غلط</button></div><div class="why" hidden>💡 ومنها أيضًا الاستمرار أو إنهاء المنتج.</div></div></section><button class="note-btn reset" onclick="resetQuiz()">🔄 إعادة الاختبار</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let ok=0,no=0,quizOn=true;
+function score(){$('ok').textContent=ok;$('no').textContent=no}
+document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>{
+  const card=b.closest('.quiz-card'),t=card.dataset.t;
+  card.querySelectorAll('.quiz-opt').forEach(x=>{x.disabled=true;if(x.dataset.v===t){x.classList.add('opt-correct');x.textContent+=' ✔'}});
+  if(b.dataset.v===t)ok++;else{no++;b.classList.add('opt-wrong');b.textContent+=' ✘'}
+  card.querySelector('.why').hidden=false;score();
+});
+function resetQuiz(){
+  document.querySelectorAll('.quiz-opt').forEach(x=>{x.disabled=false;x.classList.remove('opt-correct','opt-wrong');x.textContent=x.dataset.v==='1'?'صح':'غلط'});
+  document.querySelectorAll('.why').forEach(w=>w.hidden=true);ok=no=0;score();window.scrollTo(0,0);
+}
+function view(q){
+  quizOn=q;$('studyView').style.display=q?'none':'';$('quizView').style.display=q?'':'none';$('bar').style.display=q?'flex':'none';
+  $('mQ').classList.toggle('active',q);$('mS').classList.toggle('active',!q);
+}
+function drawer(){['tocDrawer','tocOverlay'].forEach(i=>$(i).classList.toggle('show'));$('hamburgerBtn').classList.toggle('open')}
+function closeDrawer(){['tocDrawer','tocOverlay'].forEach(i=>$(i).classList.remove('show'));$('hamburgerBtn').classList.remove('open')}
+document.querySelectorAll('.toc-drawer a').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();$((quizOn?'qsec':'sec')+(i+1)).scrollIntoView()}));
+</script>
+</body>
+</html>
