@@ -1,0 +1,3722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Management Hub — إدارة الإنتاج والعمليات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Mono:wght@500;700&family=Marhey:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <style>
+    :root {
+      --bg-yellow: #ffe66d;
+      --bg-yellow-deep: #ffd43b;
+      --card-cream: #fff9db;
+      --card-white: #fffdf0;
+      --ink-black: #0e0e0e;
+      --head-navy: #14213d;
+      --sub-teal: #0f4c5c;
+      --accent-coral: #d13f2c;
+      --accent-coral-soft: #fde0dc;
+      --accent-green: #1b6b46;
+      --accent-green-soft: #d9f3e5;
+      --accent-blue: #1d4e89;
+      --accent-blue-soft: #dcebff;
+      --note-yellow: #fff3b0;
+      --border-ink: 2.5px solid #111111;
+      --shadow-xl: 8px 8px 0px #111111;
+      --shadow-hard: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
+
+      --font-body: 'Marhey', 'Baloo Bhaijaan 2', sans-serif;
+      --font-head: 'Alexandria', sans-serif;
+      --font-bold: 'Baloo Bhaijaan 2', 'Alexandria', sans-serif;
+      --font-en: 'Patrick Hand', 'Marhey', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-yellow);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--ink-black);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 2;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.page-locked {
+      overflow: hidden;
+    }
+
+    #pageWrapper {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    strong, b {
+      font-family: var(--font-bold);
+      font-weight: 800;
+      color: var(--accent-coral);
+    }
+
+    .en {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      letter-spacing: 0.4px;
+    }
+
+    .view-section {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .view-section.active-view {
+      display: block;
+    }
+
+    /* Top Progress Bar (Quiz & MCQ views) */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 6px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff7b00, var(--accent-coral));
+      z-index: 1200;
+      transition: width 0.25s ease;
+    }
+
+    /* ============================================================
+       SHARED STICKY HEADER
+    ============================================================ */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffd93d;
+      border-bottom: var(--border-ink);
+      padding: 10px 14px;
+      box-shadow: 0 4px 0 rgba(17, 17, 17, 0.16);
+    }
+
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-head);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffe66d;
+      background: var(--head-navy);
+      padding: 6px 14px;
+      border: 2.5px solid #111;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 #111;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-brand-en {
+      font-family: var(--font-en);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--head-navy);
+      background: var(--card-white);
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 3px 11px;
+      box-shadow: 2px 2px 0 #111;
+      white-space: nowrap;
+    }
+
+    .hud-counters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter-pill {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 5px 12px;
+      box-shadow: 2px 2px 0 #111;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background: var(--card-white);
+      color: var(--head-navy);
+    }
+
+    .counter-pill .num {
+      font-family: var(--font-mono);
+      font-size: 0.93rem;
+    }
+
+    .counter-correct { background: var(--accent-green-soft); color: var(--accent-green); }
+    .counter-wrong { background: var(--accent-coral-soft); color: var(--accent-coral); }
+    .counter-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+    .counter-streak {
+      background: var(--card-white);
+      color: var(--head-navy);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .counter-streak.heat-1 { background: #fff3b0; color: #7c5b00; }
+    .counter-streak.heat-2 { background: #ffd166; color: #5c3a00; }
+    .counter-streak.heat-3 { background: #ff9f1c; color: #111; }
+    .counter-streak.heat-4 {
+      background: var(--accent-coral);
+      color: #fff;
+      animation: streakPulse 0.65s infinite alternate;
+    }
+
+    @keyframes streakPulse {
+      from { transform: scale(1); box-shadow: 2px 2px 0 #111; }
+      to { transform: scale(1.06); box-shadow: 3px 3px 0 #111, 0 0 14px rgba(209,63,44,0.7); }
+    }
+
+    .counter-right-streak {
+      background: var(--card-white);
+      color: var(--accent-green);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .counter-right-streak.r-heat-1 { background: #d9f3e5; color: #0e3d28; }
+    .counter-right-streak.r-heat-2 { background: #ffd166; color: #5c3a00; }
+    .counter-right-streak.r-heat-3 { background: #ff7b00; color: #111; }
+    .counter-right-streak.r-heat-4 {
+      background: linear-gradient(135deg, #ff5400, #ffd43b);
+      color: #111;
+      animation: firePillPulse 0.6s infinite alternate;
+    }
+
+    @keyframes firePillPulse {
+      from { transform: scale(1); box-shadow: 2px 2px 0 #111; }
+      to { transform: scale(1.07); box-shadow: 3px 3px 0 #111, 0 0 14px rgba(255,115,0,0.75); }
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      background: var(--card-cream);
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111;
+      transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover { background: var(--accent-coral); color: #fff; transform: translateY(-1px); }
+    .nav-btn.is-on { background: var(--sub-teal); color: #fff; }
+    .nav-btn.is-off { background: #fde0dc; color: #7a1c12; }
+    .nav-btn.btn-home { background: var(--card-white); color: var(--head-navy); }
+    .nav-btn.btn-home:hover { background: var(--head-navy); color: #ffe66d; }
+
+    /* ============================================================
+       HUB VIEW STYLES
+    ============================================================ */
+    .hub-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    .hub-hero {
+      background: var(--card-white);
+      border: 3px solid #111;
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl);
+      padding: 28px 26px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hub-hero::after {
+      content: "POM HUB · 2026";
+      position: absolute;
+      top: 16px;
+      left: -38px;
+      transform: rotate(-11deg);
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-coral);
+      border: 2px solid #111;
+      padding: 3px 48px;
+      letter-spacing: 1px;
+    }
+
+    .hub-hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hub-eyebrow {
+      font-family: var(--font-en);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--accent-coral);
+      border-bottom: 3px dashed var(--accent-coral);
+      padding-bottom: 2px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .hub-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.55rem, 3.8vw, 2.5rem);
+      font-weight: 800;
+      color: var(--head-navy);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hub-hero p {
+      font-size: 1rem;
+      color: var(--ink-black);
+      margin: 0;
+    }
+
+    .hub-hero-art {
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hub-gear-spin {
+      transform-origin: center;
+      animation: slowSpin 16s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Interactive Hub Cards Grid */
+    .hub-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1020px;
+      margin: 0 auto 30px;
+    }
+
+    .hub-card-wrap {
+      width: 100%;
+      margin: 0;
+    }
+
+    .hub-main-card {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-cream);
+      border: 3.5px solid #111;
+      border-radius: 26px;
+      box-shadow: 9px 9px 0 #111;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      outline: none;
+    }
+
+    .hub-main-card:hover,
+    .hub-main-card:focus-visible {
+      transform: translate(-3px, -5px);
+      box-shadow: 12px 14px 0 #111;
+    }
+
+    .hub-main-card.is-pressing,
+    .hub-main-card:active {
+      transform: translate(7px, 7px) !important;
+      box-shadow: 2px 2px 0 #111 !important;
+    }
+
+    /* Comic diagonal shine sweep on hover */
+    .card-shine {
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.58) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 4;
+      transition: left 0.65s ease;
+    }
+
+    .hub-main-card:hover .card-shine {
+      left: 160%;
+    }
+
+    /* Click ripple burst */
+    .card-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,230,109,0.85) 0%, rgba(209,63,44,0.45) 60%, transparent 72%);
+      transform: scale(0);
+      animation: rippleOut 0.55s ease-out forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(4.2); opacity: 0; }
+    }
+
+    /* Comic top stripe */
+    .card-stripe {
+      height: 14px;
+      width: 100%;
+      border-bottom: 3px solid #111;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--head-navy),
+        var(--head-navy) 14px,
+        var(--accent-coral) 14px,
+        var(--accent-coral) 28px,
+        var(--bg-yellow) 28px,
+        var(--bg-yellow) 42px
+      );
+    }
+
+    .card-body {
+      padding: 26px 26px 24px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-tag {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffe66d;
+      background: var(--head-navy);
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 4px 13px;
+      box-shadow: 2px 2px 0 #111;
+    }
+
+    .status-badge {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 13px;
+      border: 2px solid #111;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 #111;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .status-badge.in-progress {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .status-badge.locked {
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: dotPulse 1.6s infinite;
+    }
+    @keyframes dotPulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      70% { transform: scale(1.25); opacity: 0.45; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon-box {
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+      background: var(--bg-yellow);
+      border: 3px solid #111;
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .hub-main-card:hover .card-icon-box {
+      transform: rotate(-7deg) scale(1.06);
+    }
+
+    .card-title-wrap h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.22rem, 2.5vw, 1.56rem);
+      font-weight: 800;
+      color: var(--head-navy);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .card-title-wrap p {
+      font-size: 0.94rem;
+      color: #222;
+      margin: 0;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+
+    .feature-chip {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--sub-teal);
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 4px 11px;
+      box-shadow: 2px 2px 0 #111;
+    }
+
+    .card-progress-box {
+      background: #fff;
+      border: 2.5px solid #111;
+      border-radius: 16px;
+      padding: 12px 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--head-navy);
+      margin-bottom: 7px;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 13px;
+      background: #f1e8b8;
+      border: 2px solid #111;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-green), #52b788);
+      transition: width 0.35s ease;
+    }
+
+    .card-cta-bar {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-coral);
+      color: #fff;
+      border: 3px solid #111;
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 4px 4px 0 #111;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 800;
+      transition: background 0.18s ease;
+    }
+
+    .hub-main-card:hover .card-cta-bar {
+      background: var(--head-navy);
+      color: #ffe66d;
+    }
+
+    /* Second Card (MCQ) Blue/Teal Accent Theme */
+    .hub-main-card.card-mcq {
+      background: #f0f7ff;
+    }
+    .hub-main-card.card-mcq .card-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--accent-blue),
+        var(--accent-blue) 14px,
+        var(--sub-teal) 14px,
+        var(--sub-teal) 28px,
+        var(--bg-yellow) 28px,
+        var(--bg-yellow) 42px
+      );
+    }
+    .hub-main-card.card-mcq .card-tag {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+    .hub-main-card.card-mcq .card-icon-box {
+      background: var(--accent-blue-soft);
+    }
+    .hub-main-card.card-mcq .card-cta-bar {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+    .hub-main-card.card-mcq:hover .card-cta-bar {
+      background: var(--sub-teal);
+      color: #ffe66d;
+    }
+    .hub-main-card.card-mcq .mini-fill {
+      background: linear-gradient(90deg, var(--accent-blue), var(--sub-teal));
+    }
+    .card-subtitle-small {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sub-teal);
+      margin-bottom: 4px;
+    }
+
+    .cta-arrow {
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .hub-main-card:hover .cta-arrow {
+      transform: translateX(-7px);
+    }
+
+    .hub-closing {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--head-navy);
+      color: #fff9db;
+      border: 3px solid #111;
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      padding: 16px 22px;
+      text-align: center;
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .hub-closing strong { color: #ffe66d; }
+
+    /* MCQ View Specific Styles */
+    .mcq-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mcq-opt-btn {
+      font-family: var(--font-head);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: right;
+      padding: 12px 15px;
+      border: 2.5px solid #111;
+      border-radius: 13px;
+      background: #fff;
+      color: var(--head-navy);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+    }
+    .mcq-opt-btn:not(:disabled):hover {
+      background: var(--accent-blue-soft);
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 5px 0 #111;
+    }
+    .mcq-opt-btn:not(:disabled):active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111;
+    }
+    .mcq-opt-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    .mcq-opt-letter {
+      font-family: var(--font-head);
+      font-weight: 800;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--card-cream);
+      border: 2px solid #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--head-navy);
+      flex-shrink: 0;
+    }
+    .mcq-opt-btn.chosen-right,
+    .mcq-opt-btn.hint-right {
+      opacity: 1 !important;
+      background: var(--accent-green) !important;
+      color: #fff !important;
+      border-color: #111 !important;
+    }
+    .mcq-opt-btn.chosen-right .mcq-opt-letter,
+    .mcq-opt-btn.hint-right .mcq-opt-letter {
+      background: #fff;
+      color: var(--accent-green);
+    }
+    .mcq-opt-btn.chosen-wrong {
+      opacity: 1 !important;
+      background: var(--accent-coral) !important;
+      color: #fff !important;
+      border-color: #111 !important;
+    }
+    .mcq-opt-btn.chosen-wrong .mcq-opt-letter {
+      background: #fff;
+      color: var(--accent-coral);
+    }
+
+    /* ============================================================
+       QUIZ VIEW STYLES
+    ============================================================ */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 70px;
+    }
+
+    .hero {
+      background: var(--card-white);
+      border: 3px solid #111;
+      border-radius: 22px;
+      box-shadow: var(--shadow-xl);
+      padding: 30px 26px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "82 Q · T/F QUIZ";
+      position: absolute;
+      top: 18px;
+      left: -38px;
+      transform: rotate(-11deg);
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-coral);
+      border: 2px solid #111;
+      padding: 3px 48px;
+      letter-spacing: 1px;
+    }
+
+    #mcqView .hero::after {
+      content: "10 Q · MCQ QUIZ";
+      background: var(--accent-blue);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--accent-coral);
+      border-bottom: 3px dashed var(--accent-coral);
+      padding-bottom: 2px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.45rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      color: var(--head-navy);
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--ink-black);
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: var(--card-cream);
+      border: 2px solid #111;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-chip span {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--sub-teal);
+    }
+
+    .meta-chip strong {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--head-navy);
+    }
+
+    .toolbar-card {
+      background: var(--card-cream);
+      border: var(--border-ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #fff;
+      color: var(--head-navy);
+      border: 2px solid #111;
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111;
+      transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    .filter-pill:hover { background: var(--note-yellow); transform: translateY(-1px); }
+    .filter-pill.active { background: var(--head-navy); color: #ffe66d; }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border: 2.5px solid #111;
+      border-radius: 12px;
+      background: #fff;
+      color: #111;
+      outline: none;
+      box-shadow: 2px 2px 0 #111;
+    }
+    .search-input:focus { border-color: var(--accent-coral); }
+
+    .jump-btn {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--accent-blue);
+      color: #fff;
+      border: 2px solid #111;
+      border-radius: 12px;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111;
+      transition: transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .jump-btn:hover { transform: translateY(-1px); background: var(--head-navy); }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--card-cream);
+      border: var(--border-ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-hard);
+      padding: 18px 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .q-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 7px 0 #111;
+    }
+
+    .q-card.answered-right { background: #f4fdf7; border-color: var(--accent-green); }
+    .q-card.answered-wrong { background: #fff5f4; border-color: var(--accent-coral); }
+    .q-card.is-conflict-card { border-right-width: 7px; }
+
+    .q-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffe66d;
+      background: var(--head-navy);
+      border: 2px solid #111;
+      border-radius: 10px;
+      padding: 4px 9px;
+      box-shadow: 2px 2px 0 #111;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .q-text {
+      font-family: var(--font-body);
+      font-size: 1.03rem;
+      line-height: 1.88;
+      color: var(--ink-black);
+      font-weight: 600;
+    }
+
+    .conflict-pill {
+      display: inline-block;
+      margin-right: 6px;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--note-yellow);
+      color: #7c5b00;
+      border: 1.5px solid #111;
+      border-radius: 999px;
+      padding: 1px 8px;
+      vertical-align: middle;
+    }
+
+    .q-buttons {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border: 2.5px solid #111;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tf-btn:not(:disabled):hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 #111; }
+    .tf-btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+
+    .tf-btn.btn-true { background: var(--accent-green-soft); color: var(--accent-green); }
+    .tf-btn.btn-false { background: var(--accent-coral-soft); color: var(--accent-coral); }
+    .tf-btn:disabled { cursor: not-allowed; opacity: 0.52; }
+    .tf-btn.chosen-right { opacity: 1 !important; background: var(--accent-green) !important; color: #fff !important; }
+    .tf-btn.chosen-wrong { opacity: 1 !important; background: var(--accent-coral) !important; color: #fff !important; }
+    .tf-btn.hint-right { opacity: 1 !important; border: 2.5px dashed var(--accent-green) !important; background: var(--accent-green-soft) !important; color: var(--accent-green) !important; }
+
+    .q-feedback {
+      margin-top: 13px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 2px solid #111;
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+      box-shadow: 2px 2px 0 #111;
+    }
+    .q-feedback.show { display: block; }
+    .q-feedback.right { background: var(--accent-green-soft); border-color: var(--accent-green); color: #0e3d28; }
+    .q-feedback.wrong { background: var(--accent-coral-soft); border-color: var(--accent-coral); color: #7a1c12; }
+
+    .q-feedback .fb-note {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #3d2c00;
+      background: var(--note-yellow);
+      border: 1.5px dashed #111;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card-white);
+      border: 2.5px dashed #111;
+      border-radius: 18px;
+      font-family: var(--font-head);
+      color: var(--sub-teal);
+      font-weight: 700;
+    }
+
+    .summary-card {
+      background: var(--head-navy);
+      color: #fff;
+      border: 3px solid #111;
+      border-radius: 22px;
+      box-shadow: var(--shadow-xl);
+      padding: 28px 24px;
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .summary-card h2 {
+      font-family: var(--font-head);
+      color: #ffe66d;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      margin-bottom: 10px;
+    }
+    .summary-card p { color: #fff9db; font-size: 1rem; margin-bottom: 16px; }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .summary-stat {
+      background: var(--card-cream);
+      color: var(--head-navy);
+      border: 2.5px solid #111;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-stat span { display: block; font-family: var(--font-head); font-size: 0.78rem; font-weight: 700; color: var(--sub-teal); }
+    .summary-stat strong { font-family: var(--font-mono); font-size: 1.45rem; color: var(--head-navy); }
+
+    .btn-big {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 11px 22px;
+      border: 2.5px solid #111;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #111;
+      transition: transform 0.1s ease;
+    }
+    .btn-big:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+    .btn-coral { background: var(--accent-coral); color: #fff; }
+    .btn-yellow { background: var(--bg-yellow); color: var(--head-navy); }
+    .btn-white { background: #fff; color: var(--head-navy); }
+
+    /* ============================================================
+       FLOATING OVERLAYS (DIRECT CHILDREN OF <body>)
+    ============================================================ */
+    .transition-curtain {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9800;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .transition-curtain.is-active {
+      display: block;
+      pointer-events: auto;
+    }
+
+    .curtain-strip {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateX(100%);
+    }
+    .curtain-strip.strip-1 { background: var(--head-navy); z-index: 1; }
+    .curtain-strip.strip-2 { background: var(--accent-coral); z-index: 2; }
+    .curtain-strip.strip-3 { background: var(--bg-yellow); z-index: 3; }
+
+    .curtain-label-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+    }
+
+    .curtain-pill {
+      background: var(--card-white);
+      color: var(--head-navy);
+      border: 3.5px solid #111;
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 #111;
+      padding: 18px 28px;
+      text-align: center;
+      font-family: var(--font-head);
+      font-size: clamp(1rem, 2.6vw, 1.35rem);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .curtain-spinner {
+      width: 24px;
+      height: 24px;
+      border: 4px solid #eee;
+      border-top-color: var(--accent-coral);
+      border-radius: 50%;
+      animation: spinSimple 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spinSimple {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Flashbang */
+    .fx-flash {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: #fff;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Streak Overlay */
+    .streak-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .streak-overlay.open { display: flex; }
+
+    .overlay-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.86);
+    }
+
+    .fx-rays {
+      position: absolute;
+      width: 180vmax;
+      height: 180vmax;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+      animation: spinRays 14s linear infinite;
+    }
+    @keyframes spinRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .rays-warm { background: repeating-conic-gradient(from 0deg, rgba(255, 230, 109, 0.28) 0deg 15deg, transparent 15deg 30deg); }
+    .rays-gold { background: repeating-conic-gradient(from 0deg, rgba(255, 212, 59, 0.35) 0deg 12deg, rgba(209, 63, 44, 0.2) 12deg 24deg); }
+    .rays-red { background: repeating-conic-gradient(from 0deg, rgba(209, 63, 44, 0.36) 0deg 18deg, transparent 18deg 36deg); }
+    .rays-fire { background: repeating-conic-gradient(from 0deg, rgba(255, 84, 0, 0.42) 0deg 14deg, rgba(255, 212, 59, 0.3) 14deg 28deg); }
+    .rays-emerald { background: repeating-conic-gradient(from 0deg, rgba(82, 183, 136, 0.34) 0deg 14deg, rgba(255, 230, 109, 0.24) 14deg 28deg); }
+    .rays-cosmic { background: repeating-conic-gradient(from 0deg, rgba(0, 187, 249, 0.36) 0deg 12deg, rgba(255, 212, 59, 0.3) 12deg 24deg, rgba(155, 93, 229, 0.28) 24deg 36deg); }
+
+    .fx-fire-border {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border: 14px solid #ff6d00;
+      box-shadow: inset 0 0 90px rgba(255, 115, 0, 0.8), inset 0 0 36px rgba(255, 230, 109, 0.65);
+      pointer-events: none;
+      animation: fireBorderGlow 0.36s infinite alternate;
+    }
+    .fx-fire-border.is-cosmic {
+      border-color: #00bbf9;
+      box-shadow: inset 0 0 95px rgba(0, 187, 249, 0.78), inset 0 0 42px rgba(255, 212, 59, 0.72);
+    }
+    @keyframes fireBorderGlow {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    .fx-siren {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border: 14px solid #ff2a2a;
+      box-shadow: inset 0 0 80px rgba(255, 42, 42, 0.75);
+      pointer-events: none;
+      animation: sirenFlash 0.38s infinite alternate;
+    }
+    @keyframes sirenFlash {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .fx-bursts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+    .comic-pop {
+      position: absolute;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2.8vw, 2rem);
+      color: #111;
+      background: #ffe66d;
+      border: 3px solid #111;
+      padding: 6px 14px;
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 #111;
+      animation: floatPop 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes floatPop {
+      from { transform: scale(0.95) rotate(-6deg); }
+      to { transform: scale(1.08) rotate(6deg); }
+    }
+
+    .overlay-card {
+      position: relative;
+      z-index: 10;
+      background: var(--card-white);
+      border: 4px solid #111;
+      border-radius: 26px;
+      box-shadow: 10px 10px 0 #111;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px 24px 26px;
+      text-align: center;
+    }
+
+    .overlay-badge {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--head-navy);
+      border: 2.5px solid #111;
+      border-radius: 999px;
+      padding: 4px 16px;
+      box-shadow: 3px 3px 0 #111;
+      margin-bottom: 12px;
+    }
+
+    .overlay-mascot {
+      width: 190px;
+      height: 170px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .overlay-mascot svg { width: 100%; height: 100%; overflow: visible; }
+
+    .overlay-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.32rem, 3.4vw, 1.95rem);
+      font-weight: 800;
+      color: var(--accent-coral);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .overlay-card.is-right-theme {
+      border-color: #111;
+      background: linear-gradient(180deg, #fffdf0 0%, #f1fff7 100%);
+    }
+    .overlay-card.is-right-theme .overlay-badge {
+      background: var(--accent-green);
+      color: #fff;
+    }
+    .overlay-card.is-right-theme .overlay-title {
+      color: #0f4c5c;
+    }
+    .overlay-card.is-right-theme .btn-coral {
+      background: var(--accent-green);
+      color: #fff;
+    }
+    .overlay-card.is-right-theme.is-fire-card {
+      background: linear-gradient(180deg, #fffdf0 0%, #fff0d4 100%);
+      box-shadow: 10px 10px 0 #111, 0 0 36px rgba(255, 115, 0, 0.55);
+    }
+    .overlay-card.is-right-theme.is-fire-card .overlay-badge {
+      background: #ff5400;
+    }
+    .overlay-card.is-right-theme.is-fire-card .overlay-title {
+      color: #c93b00;
+    }
+
+    .overlay-sub {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--head-navy);
+      margin-bottom: 18px;
+    }
+
+    /* Mascot Animations */
+    @keyframes sweatDrop { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
+    @keyframes waveArmL { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(18deg); } }
+    @keyframes waveArmR { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(-18deg); } }
+    @keyframes spinSpiral { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes steamPuff { 0% { transform: scale(0.6) translateY(0); opacity: 0.9; } 100% { transform: scale(1.3) translateY(-18px); opacity: 0; } }
+    @keyframes wobbleMascot { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes veinPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+    @keyframes orbitStars { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes padlockSwing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    @keyframes flameFlicker {
+      0% { transform: scaleY(0.92) scaleX(0.97) translateY(2px); }
+      100% { transform: scaleY(1.1) scaleX(1.04) translateY(-4px); }
+    }
+    @keyframes muscleFlexL {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
+    @keyframes muscleFlexR {
+      0%, 100% { transform: rotate(8deg) scale(1); }
+      50% { transform: rotate(-6deg) scale(1.08); }
+    }
+    @keyframes brainPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 212, 59, 0.6)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(0, 187, 249, 0.95)); }
+    }
+    @keyframes boltFlash {
+      0%, 100% { opacity: 0.25; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes ribbonWave {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes sparkTwinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.22) rotate(22deg); opacity: 1; }
+    }
+
+    /* Animation Disabled Mode (User toggle: منع الأنيميشن) */
+    body.no-anim *,
+    body.no-anim *::before,
+    body.no-anim *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    body.no-anim .card-shine,
+    body.no-anim .card-ripple,
+    body.no-anim .pulse-dot {
+      display: none !important;
+    }
+    body.no-anim .hub-main-card:hover,
+    body.no-anim .q-card:hover,
+    body.no-anim .tf-btn:hover,
+    body.no-anim .mcq-opt-btn:hover,
+    body.no-anim .nav-btn:hover {
+      transform: none !important;
+    }
+
+    /* Lock Overlay (15 consecutive wrong) */
+    .lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 10000;
+      background: repeating-linear-gradient(
+        0deg,
+        #252a34 0px,
+        #252a34 32px,
+        #161920 32px,
+        #161920 38px
+      );
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .lock-overlay.open { display: flex; }
+
+    .lock-card {
+      background: var(--card-white);
+      border: 4px solid #111;
+      border-radius: 26px;
+      box-shadow: 12px 12px 0 #111;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .padlock-wrap {
+      width: 96px;
+      height: 96px;
+      margin: -68px auto 8px;
+      animation: padlockSwing 2.2s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .lock-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .lock-stat {
+      background: var(--card-cream);
+      border: 2px solid #111;
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 2px 2px 0 #111;
+    }
+    .lock-stat span {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      color: var(--sub-teal);
+    }
+    .lock-stat strong {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--head-navy);
+    }
+
+    .lock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 720px) {
+      .hub-hero { flex-direction: column; text-align: center; padding: 24px 18px; }
+      .hub-hero::after { display: none; }
+      .hero { padding: 24px 18px; }
+      .hero::after { display: none; }
+      .card-head-row { flex-direction: column; text-align: center; }
+      .q-main-row { flex-direction: column; align-items: stretch; }
+      .q-buttons { width: 100%; }
+      .tf-btn { flex: 1; justify-content: center; }
+      .mcq-options-grid { grid-template-columns: 1fr; }
+      .nav-brand { font-size: 0.82rem; padding: 5px 10px; }
+      .counter-pill { font-size: 0.76rem; padding: 4px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pageWrapper">
+
+    <!-- ============================================================
+         VIEW 1: HUB VIEW (#hubView) — Visible by default immediately
+    ============================================================ -->
+    <section id="hubView" class="view-section active-view" aria-label="الصفحة الرئيسية — إدارة الإنتاج والعمليات">
+      <header class="top-nav" aria-label="شريط الصفحة الرئيسية">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <span class="nav-brand">إدارة الإنتاج والعمليات</span>
+            <span class="nav-brand-en">Operations Management Hub</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-blue">
+              <span>📊 المحلول:</span>
+              <span class="num" id="hubHdrSolved">0 / 92</span>
+            </div>
+            <div class="counter-pill counter-correct">
+              <span>🎯 الدقة:</span>
+              <span class="num" id="hubHdrAcc">0%</span>
+            </div>
+            <button type="button" class="nav-btn is-on" id="hubAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="hub-container">
+        <section class="hub-hero">
+          <div class="hub-hero-text">
+            <span class="hub-eyebrow">OPERATIONS MANAGEMENT HUB</span>
+            <h1>إدارة الإنتاج والعمليات</h1>
+            <p>اختر الاختبار الذي تريد البدء به: أسئلة <strong>صح وغلط (82 سؤال)</strong> أو أسئلة <strong>الاختيار من متعدد (10 أسئلة)</strong> مع حفظ تلقائي لتقدمك وتصحيح فوري.</p>
+          </div>
+          <div class="hub-hero-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+              <g class="hub-gear-spin" style="transform-origin:60px 60px;">
+                <path d="M52 12h16l4 13a36 36 0 0 1 11 5l12-7 11 11-7 12a36 36 0 0 1 5 11l13 4v16l-13 4a36 36 0 0 1-5 11l7 12-11 11-12-7a36 36 0 0 1-11 5l-4 13H52l-4-13a36 36 0 0 1-11-5l-12 7-11-11 7-12a36 36 0 0 1-5-11L3 68V52l13-4a36 36 0 0 1 5-11l-7-12 11-11 12 7a36 36 0 0 1 11-5z" fill="#ffe66d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+              <circle cx="60" cy="60" r="22" fill="#14213d" stroke="#111" stroke-width="4"/>
+              <circle cx="60" cy="60" r="9" fill="#d13f2c" stroke="#111" stroke-width="3"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Centerpiece Interactive Cards Grid -->
+        <div class="hub-cards-grid">
+          <div class="hub-card-wrap">
+            <article class="hub-main-card" id="hubQuizCard" role="button" tabindex="0" aria-label="فتح أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات">
+              <div class="card-shine"></div>
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-tag">تفاعلي · 82 سؤال</span>
+                  <span class="status-badge" id="hubCardStatus">
+                    <span class="pulse-dot"></span>
+                    <span id="hubCardStatusText">جاهز للبدء</span>
+                  </span>
+                </div>
+
+                <div class="card-head-row">
+                  <div class="card-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="10" y="10" width="52" height="60" rx="10" fill="#fffdf0" stroke="#111" stroke-width="4"/>
+                      <rect x="24" y="4" width="24" height="12" rx="4" fill="#14213d" stroke="#111" stroke-width="3"/>
+                      <path d="M22 30l6 6 12-12" fill="none" stroke="#1b6b46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="45" y1="30" x2="54" y2="30" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M22 47l12 12M34 47L22 59" fill="none" stroke="#d13f2c" stroke-width="5" stroke-linecap="round"/>
+                      <line x1="45" y1="53" x2="54" y2="53" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="62" cy="58" r="14" fill="#14213d" stroke="#111" stroke-width="3.5"/>
+                      <circle cx="62" cy="58" r="5" fill="#ffe66d"/>
+                    </svg>
+                  </div>
+                  <div class="card-title-wrap">
+                    <h2>أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</h2>
+                    <p>بنك الأسئلة النظري الكامل مع عدّادات فورية، تنبيهات المراجعة، وسلسلة أنيميشن وشخصيات كرتونية مضحكة عند الأخطاء أو الإجابات الصحيحة المتتالية.</p>
+                  </div>
+                </div>
+
+                <div class="feature-chips">
+                  <span class="feature-chip">82 سؤال نظري</span>
+                  <span class="feature-chip">تحدي الأخطاء (3 → 15)</span>
+                  <span class="feature-chip">سلسلة الصح (4 → 50)</span>
+                  <span class="feature-chip">مؤثرات صوتية</span>
+                  <span class="feature-chip">قفل عند 15 خطأ</span>
+                </div>
+
+                <div class="card-progress-box">
+                  <div class="card-progress-top">
+                    <span id="hubProgressText">تمت الإجابة على 0 من 82 سؤال</span>
+                    <span id="hubProgressMini" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--sub-teal);">✓ 0 · ✗ 0</span>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-fill" id="hubMiniFill"></div>
+                  </div>
+                </div>
+
+                <div class="card-cta-bar">
+                  <span id="hubCtaText">ابدأ الاختبار الآن</span>
+                  <span class="cta-arrow">←</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Second Card: MCQ Quiz -->
+          <div class="hub-card-wrap">
+            <article class="hub-main-card card-mcq" id="hubMcqCard" role="button" tabindex="0" aria-label="فتح أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات">
+              <div class="card-shine"></div>
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-tag">10 أسئلة · أ / ب / ج / د</span>
+                  <span class="status-badge in-progress" id="hubMcqStatus">
+                    <span class="pulse-dot"></span>
+                    <span id="hubMcqStatusText">جاهز للبدء</span>
+                  </span>
+                </div>
+
+                <div class="card-head-row">
+                  <div class="card-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="8" y="10" width="64" height="60" rx="12" fill="#fffdf0" stroke="#111" stroke-width="4"/>
+                      <circle cx="24" cy="28" r="6" fill="#1d4e89" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="28" x2="60" y2="28" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="24" cy="43" r="6" fill="#1b6b46" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="43" x2="58" y2="43" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="24" cy="58" r="6" fill="#ffe66d" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="58" x2="52" y2="58" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="card-title-wrap">
+                    <div class="card-subtitle-small">السؤال الثاني: اختر الإجابة الصحيحة</div>
+                    <h2>أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات</h2>
+                    <p>اختبار تفاعلي من 10 أسئلة (أ / ب / ج / د) بتصحيح فوري، أصوات، ومؤثرات الأخطاء المتتالية.</p>
+                  </div>
+                </div>
+
+                <div class="feature-chips">
+                  <span class="feature-chip">10 أسئلة اختاري</span>
+                  <span class="feature-chip">أ / ب / ج / د</span>
+                  <span class="feature-chip">تصحيح فوري</span>
+                  <span class="feature-chip">حفظ تلقائي</span>
+                  <span class="feature-chip">أنيميشن الأخطاء</span>
+                </div>
+
+                <div class="card-progress-box">
+                  <div class="card-progress-top">
+                    <span id="hubMcqProgressText">تمت الإجابة على 0 من 10 أسئلة</span>
+                    <span id="hubMcqProgressMini" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-blue);">✓ 0 · ✗ 0</span>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-fill" id="hubMcqMiniFill"></div>
+                  </div>
+                </div>
+
+                <div class="card-cta-bar">
+                  <span id="hubMcqCtaText">ابدأ الاختبار الاختاري الآن</span>
+                  <span class="cta-arrow">←</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="hub-closing">
+          يتم حفظ إجاباتك وإحصائياتك تلقائيًا داخل المتصفح — اضغط على أي بطاقة للبدء واستعد لامتحان <strong>إدارة الإنتاج والعمليات</strong>!
+        </footer>
+      </main>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: QUIZ VIEW (#quizView)
+    ============================================================ -->
+    <section id="quizView" class="view-section" aria-label="صفحة الاختبار">
+      <div class="progress-bar" id="progressBar"></div>
+
+      <header class="top-nav" aria-label="شريط الإحصائيات والتحكم">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <button type="button" class="nav-btn btn-home" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+            <span class="nav-brand">أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-correct" id="pillCorrect">
+              <span>✓ صح:</span>
+              <span class="num" id="hdrCorrect">0</span>
+            </div>
+            <div class="counter-pill counter-wrong" id="pillWrong">
+              <span>✗ غلط:</span>
+              <span class="num" id="hdrWrong">0</span>
+            </div>
+            <div class="counter-pill counter-right-streak" id="pillRightStreak">
+              <span>⚡ صح متتالي:</span>
+              <span class="num" id="hdrRightStreak">0</span>
+            </div>
+            <div class="counter-pill counter-streak" id="pillStreak">
+              <span>🔥 سلسلة الأخطاء:</span>
+              <span class="num" id="hdrStreak">0 / 15</span>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-btn is-on" id="animToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container" id="quizTop">
+        <section class="hero">
+          <span class="hero-eyebrow">OPERATIONS MANAGEMENT QUIZ</span>
+          <h1>أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</h1>
+
+          <div class="hero-meta-grid">
+            <div class="meta-chip"><span>إجمالي الأسئلة</span><strong id="metaTotal">82</strong></div>
+            <div class="meta-chip" style="background: var(--accent-blue-soft);"><span>أُجيب عنها</span><strong id="metaAnswered">0</strong></div>
+            <div class="meta-chip" style="background: var(--note-yellow);"><span>المتبقي</span><strong id="metaRemaining">82</strong></div>
+            <div class="meta-chip" style="background: var(--accent-green-soft);"><span>أعلى سلسلة إجابات صحيحة</span><strong id="metaMaxRightStreak">0</strong></div>
+            <div class="meta-chip" style="background: var(--accent-coral-soft);"><span>أعلى سلسلة أخطاء متتالية</span><strong id="metaMaxStreak">0</strong></div>
+          </div>
+        </section>
+
+        <section class="toolbar-card" aria-label="أدوات التصفية والبحث">
+          <div class="toolbar-top">
+            <div class="filter-pills" id="filterPills">
+              <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all')">الكل (82)</button>
+              <button type="button" class="filter-pill" data-filter="unanswered" onclick="setFilter('unanswered')">لم تُحل (<span id="fUnanswered">82</span>)</button>
+              <button type="button" class="filter-pill" data-filter="right" onclick="setFilter('right')">إجابات صحيحة (<span id="fRight">0</span>)</button>
+              <button type="button" class="filter-pill" data-filter="wrong" onclick="setFilter('wrong')">إجابات خاطئة (<span id="fWrong">0</span>)</button>
+            </div>
+            <button type="button" class="jump-btn" onclick="jumpToFirstUnanswered()">⬇ اذهب لأول سؤال لم يُحل</button>
+          </div>
+          <div class="search-row">
+            <input type="search" class="search-input" id="searchInput" placeholder="ابحث في الأسئلة (مثل: المطاعم، التغذية العكسية، س17...)">
+          </div>
+        </section>
+
+        <section class="questions-list" id="questionsList" aria-label="قائمة الأسئلة"></section>
+
+        <section class="summary-card" id="summaryCard">
+          <h2 id="summaryTitle">ملخص نتيجتك في الاختبار</h2>
+          <p id="summarySubtitle">أجب عن جميع الأسئلة الـ 82 ليظهر تقييمك النهائي الكوميدي!</p>
+          <div class="summary-stats">
+            <div class="summary-stat"><span>النتيجة</span><strong id="sumScore">0 / 82</strong></div>
+            <div class="summary-stat"><span>النسبة المئوية</span><strong id="sumPct">0%</strong></div>
+            <div class="summary-stat"><span>أخطاءك الكلية</span><strong id="sumWrong">0</strong></div>
+            <div class="summary-stat"><span>أعلى سلسلة أخطاء</span><strong id="sumMaxStreak">0</strong></div>
+          </div>
+          <button type="button" class="btn-big btn-yellow" onclick="resetQuiz()">🔄 إعادة الاختبار من البداية</button>
+        </section>
+      </main>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: MCQ QUIZ VIEW (#mcqView)
+    ============================================================ -->
+    <section id="mcqView" class="view-section" aria-label="صفحة الاختبار الاختياري">
+      <div class="progress-bar" id="mcqProgressBar"></div>
+
+      <header class="top-nav" aria-label="شريط إحصائيات الاختيار من متعدد">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <button type="button" class="nav-btn btn-home" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+            <span class="nav-brand">أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-blue">
+              <span>📊 التقدم:</span>
+              <span class="num" id="mcqHdrProgress">0 / 10</span>
+            </div>
+            <div class="counter-pill counter-correct" id="mcqPillCorrect">
+              <span>✓ صح:</span>
+              <span class="num" id="mcqHdrCorrect">0</span>
+            </div>
+            <div class="counter-pill counter-wrong" id="mcqPillWrong">
+              <span>✗ غلط:</span>
+              <span class="num" id="mcqHdrWrong">0</span>
+            </div>
+            <div class="counter-pill counter-right-streak" id="mcqPillRightStreak">
+              <span>⚡ صح متتالي:</span>
+              <span class="num" id="mcqHdrRightStreak">0</span>
+            </div>
+            <div class="counter-pill counter-streak" id="mcqPillStreak">
+              <span>🔥 سلسلة الأخطاء:</span>
+              <span class="num" id="mcqHdrStreak">0 / 10</span>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-btn is-on" id="mcqAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on" id="mcqSoundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn" id="mcqAutoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn" onclick="resetMcqQuiz()">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container" id="mcqTop">
+        <section class="hero">
+          <span class="hero-eyebrow">MULTIPLE CHOICE QUIZ · 10 Q</span>
+          <h1>السؤال الثاني : اختار الاجابة الصحيحة من بين الاقواس لكل عبارة من العبارات الاتية</h1>
+          <p>
+            اختر الإجابة الصحيحة من بين الخيارات <strong>(أ، ب، ج، د)</strong> لكل سؤال — وهتظهرلك النتيجة فورًا مع مؤثرات صوتية و<strong>سلسلة أنيميشن الأخطاء المتتالية</strong> عند 3 و5 و7 و10 أخطاء!
+          </p>
+        </section>
+
+        <section class="questions-list" id="mcqQuestionsList" aria-label="قائمة أسئلة الاختيار من متعدد"></section>
+
+        <section class="summary-card" id="mcqSummaryCard" style="display:none;">
+          <h2 id="mcqSummaryTitle">نتيجتك في الاختيار من متعدد</h2>
+          <p id="mcqSummarySubtitle">أحسنت! تم الانتهاء من جميع الأسئلة الـ 10.</p>
+          <div class="summary-stats">
+            <div class="summary-stat"><span>الدرجة</span><strong id="mcqSumScore">0 / 10</strong></div>
+            <div class="summary-stat"><span>النسبة المئوية</span><strong id="mcqSumPct">0%</strong></div>
+            <div class="summary-stat"><span>الإجابات الصحيحة</span><strong id="mcqSumCorrect" style="color:var(--accent-green);">0</strong></div>
+            <div class="summary-stat"><span>الإجابات الخاطئة</span><strong id="mcqSumWrong" style="color:var(--accent-coral);">0</strong></div>
+          </div>
+          <div class="lock-actions">
+            <button type="button" class="btn-big btn-yellow" onclick="resetMcqQuiz()">🔄 إعادة الاختبار</button>
+            <button type="button" class="btn-big btn-white" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+          </div>
+        </section>
+      </main>
+    </section>
+
+  </div><!-- END #pageWrapper -->
+
+  <!-- ============================================================
+       FLOATING OVERLAYS — ALL DIRECT CHILDREN OF <body>
+  ============================================================ -->
+
+  <!-- Cinematic 3-strip Transition Curtain -->
+  <div class="transition-curtain" id="transitionCurtain" aria-hidden="true">
+    <div class="curtain-strip strip-1"></div>
+    <div class="curtain-strip strip-2"></div>
+    <div class="curtain-strip strip-3"></div>
+    <div class="curtain-label-wrap" id="curtainLabelWrap">
+      <div class="curtain-pill">
+        <span class="curtain-spinner"></span>
+        <span id="curtainText">جارٍ فتح: أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashbang -->
+  <div class="fx-flash" id="fxFlash"></div>
+
+  <!-- Fullscreen Streak Overlay -->
+  <div class="streak-overlay" id="streakOverlay" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop"></div>
+    <div class="fx-rays" id="fxRays"></div>
+    <div class="fx-siren" id="fxSiren"></div>
+    <div class="fx-fire-border" id="fxFireBorder"></div>
+    <div class="fx-bursts" id="fxBursts"></div>
+
+    <div class="overlay-card" id="overlayCard">
+      <div class="overlay-badge" id="overlayBadge">3 أخطاء متتالية</div>
+      <div class="overlay-mascot" id="overlayMascot"></div>
+      <div class="overlay-title" id="overlayTitle">اهدى ياملك وركز</div>
+      <div class="overlay-sub" id="overlaySub"></div>
+      <button type="button" class="btn-big btn-coral" id="overlayCloseBtn" onclick="closeStreakOverlay()">حاضر هركز!</button>
+    </div>
+  </div>
+
+  <!-- Iron Lock Overlay (15 Consecutive Wrong) -->
+  <div class="lock-overlay" id="lockOverlay" role="alertdialog" aria-modal="true">
+    <div class="lock-card" id="lockCard">
+      <div class="padlock-wrap">
+        <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 28 46 L 28 30 C 28 14, 72 14, 72 30 L 72 46" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 28 46 L 28 30 C 28 14, 72 14, 72 30 L 72 46" fill="none" stroke="#c8d1dc" stroke-width="5" stroke-linecap="round"/>
+          <rect x="14" y="44" width="72" height="58" rx="14" fill="#ffe66d" stroke="#111" stroke-width="4"/>
+          <circle cx="50" cy="68" r="9" fill="#14213d"/>
+          <path d="M 46 72 L 43 88 L 57 88 L 54 72 Z" fill="#14213d"/>
+        </svg>
+      </div>
+      <div class="overlay-badge" style="background: var(--accent-coral);">⛔ 15 خطأ متتالي · تم قفل الاختبار</div>
+      <div class="overlay-mascot" style="height: 145px;" id="lockMascot"></div>
+      <h2 class="overlay-title" style="margin-bottom: 6px;">وربنا منتا مكمل!</h2>
+      <p class="overlay-sub" style="margin-bottom: 10px;">تم قفل الصفحة عليك 😂 روح افتح الملزمة وتعالى!</p>
+      <div class="lock-stats">
+        <div class="lock-stat"><span>صح</span><strong id="lockCorrect" style="color:var(--accent-green);">0</strong></div>
+        <div class="lock-stat"><span>غلط</span><strong id="lockWrong" style="color:var(--accent-coral);">0</strong></div>
+        <div class="lock-stat"><span>أعلى سلسلة</span><strong id="lockStreak">15</strong></div>
+      </div>
+      <div class="lock-actions">
+        <button type="button" class="btn-big btn-coral" onclick="unlockAndReset()">🔄 إعادة الاختبار من الصفر</button>
+        <button type="button" class="btn-big btn-yellow" onclick="backToHubFromLock()">🏠 العودة للهاب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pom_hub_quiz_state_v1';
+    const MCQ_STORAGE_KEY = 'pom_hub_mcq_state_v1';
+
+    // Exact 10 Multiple Choice Questions Dataset (Verbatim)
+    const MCQ_QUESTIONS = [
+      {
+        id: 1,
+        text: "....... هي عبارة عن مقياس لمدى كفاءة استخدام الموارد المتاحة .",
+        options: [
+          { key: 'أ', text: "أ- الانتاجية ." },
+          { key: 'ب', text: "ب- المشتريات" },
+          { key: 'ج', text: "ج- المدخلات ." },
+          { key: 'د', text: "د- المخرجات" }
+        ],
+        ans: 'أ',
+        ansLabel: "أ- الانتاجية"
+      },
+      {
+        id: 2,
+        text: "...... هو كل ما يتعلق بالعملية التحويلية من المدخلات إلى مخرجات متمثلة في سلع وخدمات .",
+        options: [
+          { key: 'أ', text: "أ- الانتاج" },
+          { key: 'ب', text: "ب- الانتاجية." },
+          { key: 'ج', text: "ج- المخرجات ." },
+          { key: 'د', text: "د- المدخلات" }
+        ],
+        ans: 'أ',
+        ansLabel: "أ- الانتاج"
+      },
+      {
+        id: 3,
+        text: ".... هو معيار أو مقياس يعكس مدى قدرة المشروع على حسن استغلال عناصر الانتاج للسلع المطلوبة.",
+        options: [
+          { key: 'أ', text: "أ- الكفاءة الانتاجية ." },
+          { key: 'ب', text: "ب- المدخلات ." },
+          { key: 'ج', text: "ج- المخرجات ." },
+          { key: 'د', text: "د- الانتاج ." }
+        ],
+        ans: 'أ',
+        ansLabel: "أ- الكفاءة الانتاجية"
+      },
+      {
+        id: 4,
+        text: "....... هي الادارة المسؤلة عن تحويل المدخلات مثل المواد الخام إلي مخرجات على هيئة سلع وخدمات .",
+        options: [
+          { key: 'أ', text: "أ- ادارة التمويل" },
+          { key: 'ب', text: "ب- ادارة الانتاج" },
+          { key: 'ج', text: "ج- ادارة الافراد" },
+          { key: 'د', text: "د- ادارة المخازن ." }
+        ],
+        ans: 'ب',
+        ansLabel: "ب- ادارة الانتاج"
+      },
+      {
+        id: 5,
+        text: "....... هي أشياء مادية ملموسة قابلة للتخزين .",
+        options: [
+          { key: 'أ', text: "أ- الانتاجية" },
+          { key: 'ب', text: "ب- السلع ." },
+          { key: 'ج', text: "ج- الخدمات ." },
+          { key: 'د', text: "د- المخرجات ." }
+        ],
+        ans: 'ب',
+        ansLabel: "ب- السلع"
+      },
+      {
+        id: 6,
+        text: "........ تعتبر من معطيات البيئة الخارجية لمدخلات نظام الانتاج والعمليات .",
+        options: [
+          { key: 'أ', text: "أ- الالات ." },
+          { key: 'ب', text: "ب- السياسة ." },
+          { key: 'ج', text: "ج- العمالة ." },
+          { key: 'د', text: "د- رأس المال" }
+        ],
+        ans: 'ب',
+        ansLabel: "ب- السياسة"
+      },
+      {
+        id: 7,
+        text: "........... هي نظام فرعي لنظام الانتاج والعمليات وتعتمد على المعلومات المرتدة التي توضح مدى قبول البيئة أو رفضها للمخرجات بإتخاذ الاجراءات التصحيحية .",
+        options: [
+          { key: 'أ', text: "أ- التخطيط ." },
+          { key: 'ب', text: "ب- التنظيم" },
+          { key: 'ج', text: "ج- الرقابة ." },
+          { key: 'د', text: "د- التوجيه." }
+        ],
+        ans: 'ج',
+        ansLabel: "ج- الرقابة"
+      },
+      {
+        id: 8,
+        text: "......... من أحد المحاور الهامة في تشكيل استراتيجية المنظمة ، كما إنه شديد الارتباط بالقرارات الاستراتيجية الاخرى.",
+        options: [
+          { key: 'أ', text: "أ- التنبؤ ." },
+          { key: 'ب', text: "ب- الكفاءة ." },
+          { key: 'ج', text: "ج- اختيار الموقع ." },
+          { key: 'د', text: "د- التسويق" }
+        ],
+        ans: 'ج',
+        ansLabel: "ج- اختيار الموقع"
+      },
+      {
+        id: 9,
+        text: "........ هو أقل وقت ممكن يمكن تنفيذ المشروع فيه .",
+        options: [
+          { key: 'أ', text: "أ- الانتاج" },
+          { key: 'ب', text: "ب- الفاعلية ." },
+          { key: 'ج', text: "ج – المسار الحرج" },
+          { key: 'د', text: "د- التنبؤ بحجم الانتاج ." }
+        ],
+        ans: 'ج',
+        ansLabel: "ج- المسار الحرج"
+      },
+      {
+        id: 10,
+        text: "....... هو تقدير كمية الانتاج المتوقعة وكمية الطلب المتوقعة علي سلعة أو خدمة معينة .",
+        options: [
+          { key: 'أ', text: "أ- التنبؤ" },
+          { key: 'ب', text: "ب- التنبؤ بحجم الانتاج ." },
+          { key: 'ج', text: "ج- الانتاجية ." },
+          { key: 'د', text: "د- الانتاج" }
+        ],
+        ans: 'ب',
+        ansLabel: "ب- التنبؤ بحجم الانتاج"
+      }
+    ];
+
+    // Exact 82 Questions Dataset (Verbatim)
+    const QUESTIONS = [
+      { id: 1, text: "لا تستطيع أي منظمة كبيرة البقاء والنمو في السوق إلا إذا طبقت الوظائف الثلاث: التسويق والإنتاج والتمويل.", ans: true },
+      { id: 2, text: "تهتم إدارة الإنتاج بتحويل المدخلات إلى مخرجات على هيئة سلع وخدمات مقدمة للمستهلك.", ans: true },
+      { id: 3, text: "من عناصر البيئة الداخلية للمنظمة الأبعاد المالية والمعدات والآلات.", ans: true },
+      { id: 4, text: "السلع هي أشياء مادية ملموسة ويمكن نقلها من مكان لآخر.", ans: true },
+      { id: 5, text: "هناك سلع مصحوبة بخدمة مثل المطعم وما يقدمه من وجبات غذائية.", ans: true },
+      { id: 6, text: "بالنسبة للسلع يوجد اتصال مباشر مع العميل خلال مراحل عملية إنتاجها.", ans: false },
+      { id: 7, text: "توجد معايير ثابتة لقياس مدى جودة الخدمة المقدمة للعميل.", ans: false },
+      { id: 8, text: "تعتبر إدارة الأفراد هي المسؤولة عن خلق السلع والخدمات للمنظمة.", ans: false, conflict: true, note: "تنبيه تعارض: ورد نفس النص في س8 بإجابة (x) وفي س17 بإجابة (√). الصحيح علميًا هو (x) لأن إدارة الإنتاج والعمليات هي المسؤولة." },
+      { id: 9, text: "من مدخلات نظام الإنتاج والعمليات الخاصة بالسوق: العمالة، والخامات، ومستلزمات الإنتاج.", ans: false },
+      { id: 10, text: "الخدمة هي نشاط غير مادي وغير ملموس ومن خصائصه أنه غير قابل للتخزين.", ans: true },
+      { id: 11, text: "تهتم إدارة الإنتاج بتحويل المدخلات إلى مخرجات على هيئة سلع وخدمات مقدمة للمستهلك.", ans: true },
+      { id: 12, text: "الكفاءة الإنتاجية هي معيار أو مقياس يعكس مدى قدرة المشروع على حسن استغلال عناصر الإنتاج.", ans: true },
+      { id: 13, text: "في الخدمة يوجد اتصال مباشر بين مقدمها والعميل المقدم له الخدمة.", ans: true },
+      { id: 14, text: "التنبؤ هو محاولة تقدير ما سيكون عليه الإنتاج في المستقبل.", ans: true },
+      { id: 15, text: "من عناصر البيئة الداخلية للمنظمة الأبعاد المالية والعملاء.", ans: true },
+      { id: 16, text: "الاستراتيجية هي نموذج مترابط وموحد وغير متكامل يحكم عملية اتخاذ القرارات.", ans: false },
+      { id: 17, text: "تعتبر إدارة الأفراد هي المسؤولة عن خلق السلع والخدمات للمنظمة.", ans: true, conflict: true, note: "تنبيه تعارض: ورد نفس النص في س8 بإجابة (x) وفي س17 بإجابة (√). الصحيح علميًا هو (x) لأن إدارة الإنتاج والعمليات هي المسؤولة." },
+      { id: 18, text: "توجد معايير ثابتة لقياس مدى جودة الخدمة المقدمة للعميل.", ans: false },
+      { id: 19, text: "الخدمة هي أشياء مادية ملموسة ويمكن نقلها من مكان لآخر.", ans: false },
+      { id: 20, text: "طريقة المتوسطات المتحركة هي الطريقة التي تستخدم للتنبؤ بحجم الإنتاج في المستقبل بالأجل الطويل.", ans: false },
+      { id: 21, text: "الإنتاج هو النشاط الذي يتم بواسطته جمع وتحويل الموارد من حالتها الأولية إلى حالة أخرى على شكل سلع أو خدمات مضيفة إلى تلك الموارد قيمة جديدة.", ans: true },
+      { id: 22, text: "الخدمات هي نشاط غير مادي وغير ملموس ومن خصائصها عدم القابلية للتخزين ولا يشترط ارتباطها بشخصية مقدمها.", ans: false },
+      { id: 23, text: "السلع هي أشياء مادية ملموسة قابلة للتخزين ويمكن نقلها من مكان لآخر مثل خدمات النقل والخدمات الطبية.", ans: false },
+      { id: 24, text: "لإنتاج الخدمة فإنها تحتاج إلى وسائل إنتاج كبيرة وضخمة.", ans: false },
+      { id: 25, text: "يصعب قياس جودة الخدمة لوجود فروق فردية بين الأفراد لقياس جودتها.", ans: true },
+      { id: 26, text: "لا يصعب قياس جودة الخدمة لوجود فروق فردية بين الأفراد لقياس جودتها.", ans: false },
+      { id: 27, text: "يسهل قياس جودة السلعة لوجود معايير ثابتة تحددها.", ans: true },
+      { id: 28, text: "تستهلك السلع في الأسواق الإقليمية والعالمية.", ans: true },
+      { id: 29, text: "في الخدمة وقت الاستجابة للطلب قصير.", ans: true },
+      { id: 30, text: "في السلع وقت الاستجابة للطلب طويل.", ans: true },
+      { id: 31, text: "في إنتاج الخدمات تستخدم وسائل إنتاج كبيرة وضخمة.", ans: false },
+      { id: 32, text: "في أوجه التشابه بين السلع والخدمات فإن كلًا منهما يحتاج إلى تسهيلات للموقع أو مكان العمل.", ans: true },
+      { id: 33, text: "في أوجه التشابه بين السلع والخدمات فإن كلًا منهما لا يحتاج إلى مستلزمات وأدوات إنتاجية.", ans: false },
+      { id: 34, text: "تعتبر إدارة الإنتاج والعمليات هي تلك الإدارة المسؤولة عن توظيف عناصر الإنتاج والعمليات وكافة الإجراءات والأنشطة.", ans: true },
+      { id: 35, text: "الإدارة التي تسعى إلى خلق القيمة من خلال عمليات تحويل المدخلات إلى مخرجات هي إدارة التسويق.", ans: false },
+      { id: 36, text: "من خلال وظيفة الإنتاج والعمليات يتم الحصول على المدخلات والقيام بعمليات التحويل من أجل الحصول على مخرجات.", ans: true },
+      { id: 37, text: "عملية تحويل المدخلات إلى مخرجات هي ركيزة نظام الإنتاج وتحظى باهتمام كبير من قبل مديري العمليات.", ans: true },
+      { id: 38, text: "المنظمة هي عبارة عن مزيج مترابط بين العناصر المشتركة وظيفيًا ولا يشترط أن تحقق هدفًا معينًا.", ans: false },
+      { id: 39, text: "من معطيات البيئة الخارجية الظروف (السياسية والقانونية والاجتماعية والاقتصادية والتكنولوجية) وهي تؤثر بشكل مباشر أو غير مباشر على مكونات النظام الإنتاجي.", ans: true },
+      { id: 40, text: "من معطيات البيئة الخارجية الظروف (السياسية والقانونية والاجتماعية والاقتصادية والتكنولوجية) وهي لا تؤثر بشكل مباشر على مكونات النظام الإنتاجي.", ans: false },
+      { id: 41, text: "يمكن لصاحب المشروع أن يتحكم في البيئة الخارجية مثل الظروف السياسية والقانونية والاجتماعية والاقتصادية والتكنولوجية.", ans: false },
+      { id: 42, text: "تتمثل الموارد المباشرة للمشروع في العمالة والخامات ومستلزمات الإنتاج والآلات والمعدات ورأس المال ووسائل النقل.", ans: true },
+      { id: 43, text: "تتمثل نواتج عملية التحويل في أن تكون مخرجات مباشرة مثل السلع والخدمات أو تكون مخرجات غير مباشرة مثل المرتبات والأجور والتطورات التكنولوجية.", ans: true },
+      { id: 44, text: "الرقابة هي نظام فرعي لنظام الإنتاج والعمليات وتعتمد على المعلومات المرتدة التي توضح مدى قبول البيئة أو رفضها للمخرجات والانتقادات الموجهة لها.", ans: true },
+      { id: 45, text: "المخرجات هي نظام فرعي لنظام الإنتاج والعمليات وتعتمد على المعلومات المرتدة التي توضح مدى قبول البيئة أو رفضها للمخرجات والانتقادات الموجهة لها.", ans: false },
+      { id: 46, text: "المخرجات هي المعالجة واتخاذ الإجراءات التصحيحية سواء بالنسبة للمدخلات أو العمليات التحويلية.", ans: false },
+      { id: 47, text: "نظام التصنيع هو النظام الذي تتركز فيه عملية التحويل على حالة التحويل المادي.", ans: true },
+      { id: 48, text: "نظام التصنيع المختلط مثل المطاعم وتمثل مزيجًا بين النظامين الخدمي والسلعي.", ans: true },
+      { id: 49, text: "من التحديات التي جعلت المنظمة الإنتاجية تتوجه إلى الاهتمام بالتقليل قدر الإمكان من العمل تحت الصنع وعملية التحويل والتهيئة والنصب والوقت الضائع.", ans: true },
+      { id: 50, text: "من التحديات التي جعلت المنظمة الإنتاجية تتوجه إلى الاهتمام بصيانة المعدات والأجهزة قبل استخدامها.", ans: true },
+      { id: 51, text: "ليس بالضرورة الاهتمام بآراء الزبائن سريعة التغير ومحاولة كشف أذواقهم المتقلبة أولًا بأول والانصياع إلى مطالبهم بجدية.", ans: false },
+      { id: 52, text: "من التحديات التي جعلت المنظمة الإنتاجية تتوجه إلى الاهتمام بإشراك العاملين في عملية صنع القرار وزيادة الاهتمام بالبيئة والمجتمع.", ans: true },
+      { id: 53, text: "الإنتاج يحول الموارد الأولية إلى سلع أو خدمات تضيف قيمة جديدة.", ans: true },
+      { id: 54, text: "الإنتاج يقتصر على السلع المادية فقط.", ans: false },
+      { id: 55, text: "مديرو العمليات يتخذون قرارات بشأن وظيفة العمليات ونظام التحويل.", ans: true },
+      { id: 56, text: "السلع المادية ملموسة وقابلة للتخزين والنقل.", ans: true },
+      { id: 57, text: "الخدمات غير مادية ولا تقبل التخزين.", ans: true },
+      { id: 58, text: "تحتاج السلع إلى كثافة رأسمالية، بينما ترتبط الخدمات بكثافة عمالية.", ans: true },
+      { id: 59, text: "من أوجه التشابه بين السلع والخدمات الحاجة إلى الجودة النوعية ومستلزمات الإنتاج.", ans: true },
+      { id: 60, text: "إدارة الإنتاج والعمليات تحول المدخلات إلى مخرجات وتخلق القيمة.", ans: true },
+      { id: 61, text: "الوظائف الأساسية للمنشأة هي الإنتاج والتسويق والتمويل.", ans: true },
+      { id: 62, text: "يمكن للمنظمة الاستغناء عن التنسيق بين الوظائف الثلاث دون التأثير على النجاح.", ans: false },
+      { id: 63, text: "المنافسة والمعلومات الخاصة بالمنتج ورغبات العملاء من مدخلات السوق.", ans: true },
+      { id: 64, text: "الأجور والتطورات التكنولوجية تعد من المخرجات غير المباشرة.", ans: true },
+      { id: 65, text: "التغذية العكسية تساعد على اتخاذ إجراءات تصحيحية.", ans: true },
+      { id: 66, text: "نظام التصنيع يركز على التحويل غير المادي.", ans: false },
+      { id: 67, text: "المطاعم مثال على نظام مختلط يجمع بين السلعة والخدمة.", ans: true },
+      { id: 68, text: "لا بد أن تمر كل المنتجات بالسوق بالمراحل الأربع لدورة حياة المنتج.", ans: false },
+      { id: 69, text: "في مرحلة التقديم تكون المبيعات منخفضة وقد تكون الأرباح سالبة.", ans: true },
+      { id: 70, text: "في مرحلة النمو ترتفع المبيعات والأرباح نتيجة قبول المستهلك.", ans: true },
+      { id: 71, text: "قد تنخفض تكلفة الوحدة في مرحلة النمو بسبب الإنتاج الكبير.", ans: true },
+      { id: 72, text: "من قرارات النمو البحث عن قطاعات سوقية جديدة وتحسين الجودة.", ans: true },
+      { id: 73, text: "مرحلة التقديم تتضمن استقرار المبيعات.", ans: false },
+      { id: 74, text: "تعديل المنتج والمزيج التسويقي من استراتيجيات مواجهة النضوج.", ans: true },
+      { id: 75, text: "في مرحلة التدهور ترتفع المبيعات بصورة مستمرة.", ans: false },
+      { id: 76, text: "قد يستمر إنتاج المنتج المتدهور إذا غطت مبيعاته التكاليف المتغيرة وجزءًا من تكلفته الثابتة.", ans: true },
+      { id: 77, text: "الضغط البيئي وأخلاقيات العمل من تحديات إدارة العمليات الحديثة.", ans: true },
+      { id: 78, text: "ندرة العمالة الماهرة وتنوع قوة العمل من التحديات الحديثة.", ans: true },
+      { id: 79, text: "يتم وضع استراتيجية للمنشأة بخطة طويلة الأجل لتحقيق رسالتها وأهدافها.", ans: true },
+      { id: 80, text: "الظروف السياسية والقانونية والتكنولوجيا والمنافسة من البيئة الخارجية.", ans: true },
+      { id: 81, text: "العملاء والموردون ونظم المعلومات والقوى العاملة من البيئة الداخلية حسب المحاضرة.", ans: true },
+      { id: 82, text: "الاهتمام بالجودة والمرونة والتكنولوجيا من توجهات المنظمات الإنتاجية.", ans: true }
+    ];
+
+    const CHEERS = ["عاش!", "تمام كده!", "شاطر!", "ممتاز!", "الله ينور!", "بطل!", "صح عليك!"];
+
+    // True/False Quiz State
+    let answers = {};
+    let correctCount = 0;
+    let wrongCount = 0;
+    let wrongStreak = 0;
+    let maxStreak = 0;
+    let rightStreak = 0;
+    let maxRightStreak = 0;
+    let isLocked = false;
+    let currentFilter = 'all';
+    let searchTerm = '';
+    let soundOn = true;
+    let animOn = true;
+    let autoNext = false;
+    let isNavigating = false;
+    let audioCtx = null;
+
+    // MCQ Quiz State
+    let mcqAnswers = {};
+    let mcqCorrectCount = 0;
+    let mcqWrongCount = 0;
+    let mcqWrongStreak = 0;
+    let mcqMaxStreak = 0;
+    let mcqRightStreak = 0;
+    let mcqMaxRightStreak = 0;
+
+    // Persist & Restore True/False State
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers,
+          correctCount,
+          wrongCount,
+          wrongStreak,
+          maxStreak,
+          rightStreak,
+          maxRightStreak,
+          isLocked,
+          soundOn,
+          animOn,
+          autoNext
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          answers = parsed.answers || {};
+          correctCount = Number(parsed.correctCount) || 0;
+          wrongCount = Number(parsed.wrongCount) || 0;
+          wrongStreak = Number(parsed.wrongStreak) || 0;
+          maxStreak = Number(parsed.maxStreak) || 0;
+          rightStreak = Number(parsed.rightStreak) || 0;
+          maxRightStreak = Number(parsed.maxRightStreak) || 0;
+          isLocked = Boolean(parsed.isLocked);
+          if (typeof parsed.soundOn === 'boolean') soundOn = parsed.soundOn;
+          if (typeof parsed.animOn === 'boolean') animOn = parsed.animOn;
+          if (typeof parsed.autoNext === 'boolean') autoNext = parsed.autoNext;
+        }
+      } catch (e) {}
+    }
+
+    // Persist & Restore MCQ State (Single clean copy preserving streaks)
+    function saveMcqState() {
+      try {
+        localStorage.setItem(MCQ_STORAGE_KEY, JSON.stringify({
+          answers: mcqAnswers,
+          correctCount: mcqCorrectCount,
+          wrongCount: mcqWrongCount,
+          wrongStreak: mcqWrongStreak,
+          maxStreak: mcqMaxStreak,
+          rightStreak: mcqRightStreak,
+          maxRightStreak: mcqMaxRightStreak
+        }));
+      } catch (e) {}
+    }
+
+    function loadMcqState() {
+      try {
+        const raw = localStorage.getItem(MCQ_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          mcqAnswers = parsed.answers || {};
+          mcqCorrectCount = Number(parsed.correctCount) || 0;
+          mcqWrongCount = Number(parsed.wrongCount) || 0;
+          mcqWrongStreak = Number(parsed.wrongStreak) || 0;
+          mcqMaxStreak = Number(parsed.maxStreak) || 0;
+          mcqRightStreak = Number(parsed.rightStreak) || 0;
+          mcqMaxRightStreak = Number(parsed.maxRightStreak) || 0;
+        }
+      } catch (e) {}
+    }
+
+    // Web Audio Synthesizer (no external audio URLs required)
+    function ensureAudio() {
+      if (!soundOn) return null;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function playTone(freq, endFreq, dur, type = 'sine', vol = 0.14, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      } catch (e) {}
+    }
+
+    function sfxCardLaunch() {
+      playTone(330, 660, 0.12, 'triangle', 0.14, 0);
+      playTone(523, 1046, 0.22, 'triangle', 0.12, 0.07);
+    }
+    function sfxCorrect() {
+      playTone(587, 880, 0.14, 'triangle', 0.14, 0);
+      playTone(880, 1175, 0.2, 'triangle', 0.13, 0.08);
+    }
+    function sfxWrong() {
+      playTone(220, 145, 0.22, 'sawtooth', 0.12, 0);
+      playTone(170, 110, 0.26, 'sawtooth', 0.11, 0.1);
+    }
+    function sfxMilestone(level) {
+      if (level === 3) {
+        playTone(420, 260, 0.22, 'triangle', 0.16, 0);
+        playTone(300, 480, 0.25, 'sine', 0.13, 0.16);
+      } else if (level === 5) {
+        playTone(300, 620, 0.18, 'square', 0.09, 0);
+        playTone(620, 240, 0.28, 'square', 0.09, 0.16);
+      } else if (level === 7) {
+        playTone(150, 38, 0.55, 'sawtooth', 0.2, 0);
+        playTone(90, 28, 0.65, 'square', 0.14, 0.06);
+      } else if (level === 10) {
+        playTone(523, 523, 0.12, 'triangle', 0.14, 0);
+        playTone(659, 659, 0.12, 'triangle', 0.14, 0.11);
+        playTone(784, 784, 0.14, 'triangle', 0.14, 0.22);
+        playTone(1046, 1046, 0.35, 'triangle', 0.16, 0.34);
+      } else if (level === 12) {
+        for (let i = 0; i < 3; i++) {
+          playTone(760, 520, 0.18, 'sawtooth', 0.11, i * 0.28);
+          playTone(520, 760, 0.18, 'sawtooth', 0.11, i * 0.28 + 0.14);
+        }
+      } else if (level === 15) {
+        playTone(130, 32, 0.85, 'sawtooth', 0.22, 0);
+        playTone(220, 55, 0.55, 'square', 0.15, 0.2);
+        playTone(180, 90, 0.18, 'square', 0.18, 1.3);
+      }
+    }
+
+    function sfxRightMilestone(level) {
+      if (level === 4) {
+        playTone(392, 523, 0.14, 'triangle', 0.14, 0);
+        playTone(523, 659, 0.14, 'triangle', 0.14, 0.1);
+        playTone(659, 880, 0.24, 'sawtooth', 0.08, 0.2);
+      } else if (level === 8) {
+        playTone(440, 440, 0.1, 'triangle', 0.12, 0);
+        playTone(554, 554, 0.1, 'triangle', 0.12, 0.11);
+        playTone(659, 880, 0.28, 'triangle', 0.15, 0.22);
+      } else if (level === 14) {
+        playTone(262, 523, 0.2, 'sawtooth', 0.1, 0);
+        playTone(392, 784, 0.22, 'sawtooth', 0.11, 0.12);
+        playTone(523, 1046, 0.35, 'triangle', 0.16, 0.25);
+      } else if (level === 18) {
+        playTone(480, 920, 0.16, 'sine', 0.15, 0);
+        playTone(920, 540, 0.16, 'sine', 0.14, 0.15);
+        playTone(600, 1200, 0.24, 'triangle', 0.14, 0.3);
+      } else if (level === 25) {
+        playTone(220, 220, 0.2, 'square', 0.06, 0);
+        playTone(208, 208, 0.2, 'square', 0.06, 0.22);
+        playTone(196, 175, 0.36, 'sawtooth', 0.09, 0.44);
+      } else if (level === 30) {
+        playTone(220, 880, 0.25, 'sawtooth', 0.14, 0);
+        playTone(880, 140, 0.28, 'square', 0.12, 0.18);
+        playTone(523, 1568, 0.32, 'triangle', 0.15, 0.35);
+      } else if (level === 40) {
+        playTone(523, 523, 0.18, 'sine', 0.13, 0);
+        playTone(659, 659, 0.18, 'sine', 0.13, 0.12);
+        playTone(784, 784, 0.18, 'sine', 0.13, 0.24);
+        playTone(1046, 1318, 0.45, 'triangle', 0.14, 0.36);
+      } else if (level === 50) {
+        [523, 659, 784, 1046, 1318].forEach((n, idx) => {
+          playTone(n, n * 1.02, 0.28, idx % 2 === 0 ? 'triangle' : 'sawtooth', 0.1, idx * 0.09);
+        });
+      }
+    }
+
+    function safeConfetti(opts) {
+      if (!animOn) return;
+      if (typeof confetti === 'function') {
+        try { confetti(opts); } catch (e) {}
+      }
+    }
+
+    // Distinct Cartoon Mascots per Wrong Streak Level
+    function getMascotSVG(level) {
+      if (level === 3) {
+        return `<svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(88,24) rotate(-14)" style="transform-origin:12px 24px; animation: wobbleMascot 1.3s ease-in-out infinite;">
+            <polygon points="-24,26 -30,-6 -8,10 12,-14 32,10 52,-6 44,26" fill="#ffd43b" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="-30" cy="-8" r="5" fill="#d13f2c" stroke="#111" stroke-width="2.5"/>
+            <circle cx="12" cy="-16" r="5.5" fill="#4cc9f0" stroke="#111" stroke-width="2.5"/>
+            <circle cx="52" cy="-8" r="5" fill="#d13f2c" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <circle cx="100" cy="106" r="54" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <circle cx="80" cy="96" r="13" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <circle cx="120" cy="96" r="13" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <circle cx="80" cy="97" r="5" fill="#111"/>
+          <circle cx="120" cy="97" r="5" fill="#111"/>
+          <path d="M66 76 Q80 66 92 76" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+          <path d="M108 76 Q120 66 134 76" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="100" cy="130" rx="14" ry="12" fill="#d13f2c" stroke="#111" stroke-width="3.5"/>
+          <path d="M144 66 Q154 82 144 88 Q134 82 144 66 Z" fill="#4cc9f0" stroke="#111" stroke-width="2.5" style="animation: sweatDrop 1.2s ease-in infinite;"/>
+        </svg>`;
+      }
+      if (level === 5) {
+        return `<svg viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg">
+          <g style="transform-origin:100px 98px; animation: wobbleMascot 1.6s ease-in-out infinite;">
+            <path d="M46 66 Q88 22 148 56 Q156 68 134 72 Q96 58 46 66 Z" fill="#14213d" stroke="#111" stroke-width="4"/>
+            <line x1="100" y1="36" x2="106" y2="20" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="96" cy="102" r="52" fill="#ffd166" stroke="#111" stroke-width="4.5"/>
+            <path d="M64 82 Q78 72 90 80" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="104" y1="84" x2="132" y2="82" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="76" cy="96" rx="11" ry="6" fill="#fff" stroke="#111" stroke-width="3"/>
+            <ellipse cx="116" cy="96" rx="11" ry="4" fill="#fff" stroke="#111" stroke-width="3"/>
+            <circle cx="79" cy="96" r="3.8" fill="#111"/>
+            <circle cx="119" cy="96" r="3.2" fill="#111"/>
+            <path d="M74 126 Q98 132 118 120" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(166,124) rotate(-14)">
+            <ellipse cx="0" cy="0" rx="28" ry="20" fill="#fff3b0" stroke="#111" stroke-width="3.5"/>
+            <circle cx="-12" cy="-6" r="5" fill="#d13f2c" stroke="#111" stroke-width="2"/>
+            <circle cx="2" cy="-10" r="5" fill="#1b6b46" stroke="#111" stroke-width="2"/>
+            <circle cx="14" cy="-2" r="5" fill="#1d4e89" stroke="#111" stroke-width="2"/>
+            <circle cx="-4" cy="9" r="4.5" fill="#ffd166" stroke="#111" stroke-width="2"/>
+          </g>
+        </svg>`;
+      }
+      if (level === 7) {
+        return `<svg viewBox="0 0 210 185" xmlns="http://www.w3.org/2000/svg">
+          <g style="transform-origin:105px 30px; animation: orbitStars 2.5s linear infinite;">
+            <text x="58" y="34" font-size="20">⭐</text>
+            <text x="130" y="28" font-size="18">💥</text>
+          </g>
+          <circle cx="32" cy="90" r="12" fill="#fff" stroke="#111" stroke-width="2.5" style="animation: steamPuff 0.9s infinite;"/>
+          <circle cx="176" cy="90" r="12" fill="#fff" stroke="#111" stroke-width="2.5" style="animation: steamPuff 0.9s 0.35s infinite;"/>
+          <circle cx="105" cy="98" r="54" fill="#ffb703" stroke="#111" stroke-width="4.5"/>
+          <path d="M62 84 Q78 70 94 84" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M116 84 Q132 70 148 84" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M72 114 Q105 152 138 114 Z" fill="#7a1c12" stroke="#111" stroke-width="4"/>
+          <rect x="82" y="116" width="46" height="9" rx="3" fill="#fff"/>
+          <g transform="translate(88,68) rotate(-14)" style="animation: wobbleMascot 0.9s infinite;">
+            <rect x="0" y="18" width="44" height="36" rx="12" fill="#ffe66d" stroke="#111" stroke-width="3.5"/>
+            <rect x="4" y="0" width="9" height="24" rx="4.5" fill="#ffe66d" stroke="#111" stroke-width="3"/>
+            <rect x="14" y="-6" width="9" height="28" rx="4.5" fill="#ffe66d" stroke="#111" stroke-width="3"/>
+            <rect x="24" y="-4" width="9" height="26" rx="4.5" fill="#ffe66d" stroke="#111" stroke-width="3"/>
+            <rect x="34" y="2" width="9" height="22" rx="4.5" fill="#ffe66d" stroke="#111" stroke-width="3"/>
+          </g>
+        </svg>`;
+      }
+      if (level === 10) {
+        return `<svg viewBox="0 0 240 185" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="80,48 114,12 128,50" fill="#d13f2c" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="114" cy="11" r="7" fill="#ffe66d" stroke="#111" stroke-width="3"/>
+          <circle cx="96" cy="100" r="52" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <circle cx="76" cy="92" r="10" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <circle cx="78" cy="92" r="4.5" fill="#111"/>
+          <path d="M106 92 Q116 82 126 92" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M68 118 Q96 146 124 118 Z" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <g transform="translate(174,90) rotate(8)" style="animation: wobbleMascot 1.1s ease-in-out infinite;">
+            <path d="M-22 -26 L22 -26 L16 10 Q0 24 -16 10 Z" fill="#ffd43b" stroke="#111" stroke-width="3.5"/>
+            <rect x="-8" y="18" width="16" height="14" fill="#ffd43b" stroke="#111" stroke-width="3"/>
+            <rect x="-18" y="31" width="36" height="11" rx="4" fill="#14213d" stroke="#111" stroke-width="3"/>
+            <text x="0" y="-4" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="700" fill="#d13f2c">10x</text>
+          </g>
+          <g transform="translate(174,152) rotate(-8)">
+            <rect x="-46" y="-16" width="92" height="32" rx="7" fill="#d9f3e5" stroke="#111" stroke-width="3"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Alexandria" font-size="12" font-weight="800" fill="#1b6b46">سمر مجاني 🎟</text>
+          </g>
+        </svg>`;
+      }
+      if (level === 12) {
+        return `<svg viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(30,48) rotate(-22)" style="animation: floatPop 0.8s infinite alternate;">
+            <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#dcebff" stroke="#111" stroke-width="3"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <g transform="translate(186,44) rotate(20)" style="animation: floatPop 0.9s infinite alternate;">
+            <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#fde0dc" stroke="#111" stroke-width="3"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <circle cx="110" cy="98" r="54" fill="#ff756b" stroke="#111" stroke-width="4.5"/>
+          <path d="M144 50 L150 60 L160 58 M148 70 L152 64 L160 70" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" style="transform-origin:152px 60px; animation: veinPulse 0.45s infinite;"/>
+          <rect x="70" y="78" width="32" height="24" rx="5" fill="#fff" stroke="#14213d" stroke-width="5"/>
+          <rect x="118" y="78" width="32" height="24" rx="5" fill="#fff" stroke="#14213d" stroke-width="5"/>
+          <line x1="102" y1="88" x2="118" y2="88" stroke="#14213d" stroke-width="5"/>
+          <circle cx="88" cy="90" r="5" fill="#111"/>
+          <circle cx="132" cy="90" r="5" fill="#111"/>
+          <line x1="68" y1="68" x2="102" y2="78" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+          <line x1="152" y1="68" x2="118" y2="78" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+          <path d="M78 118 L142 118 Q136 148 110 148 Q84 148 78 118 Z" fill="#111" stroke="#111" stroke-width="3"/>
+          <rect x="88" y="120" width="44" height="9" rx="3" fill="#fff"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 210 185" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="105" cy="90" r="66" fill="none" stroke="#d13f2c" stroke-width="4" stroke-dasharray="10 6" style="transform-origin:105px 90px; animation: spinSpiral 4s linear infinite;"/>
+        <circle cx="105" cy="86" r="52" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+        <path d="M68 26 L94 20" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 20 L142 26" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="#d13f2c" stroke-width="5" stroke-linecap="round">
+          <line x1="76" y1="68" x2="94" y2="86"/><line x1="94" y1="68" x2="76" y2="86"/>
+          <line x1="116" y1="68" x2="134" y2="86"/><line x1="134" y1="68" x2="116" y2="86"/>
+        </g>
+        <rect x="76" y="102" width="58" height="62" rx="22" fill="#7a1c12" stroke="#111" stroke-width="4"/>
+        <rect x="82" y="106" width="46" height="10" rx="4" fill="#fff"/>
+        <ellipse cx="105" cy="152" rx="18" ry="10" fill="#ff6b81"/>
+      </svg>`;
+    }
+
+    const MILESTONES = {
+      3: {
+        badge: "3 أخطاء متتالية",
+        title: "اهدى ياملك وركز",
+        sub: "لسه بدري، خد نفس عميق واقرأ السؤال مرتين قبل ما تضغط!",
+        btn: "حاضر هركز!",
+        rays: "rays-warm",
+        anim: "animate__zoomInDown",
+        pops: [{ text: "WAIT!", top: "14%", left: "8%", bg: "#ffe66d" }, { text: "ركز!", top: "18%", right: "10%", bg: "#9bf6ff" }]
+      },
+      5: {
+        badge: "5 أخطاء متتالية",
+        title: "متركز شويه يافنان",
+        sub: "يا فنان واضح إنك بتضغط أسرع من سرعة الضوء، هدّي اللعب!",
+        btn: "هثبتلك دلوقتي!",
+        rays: "rays-warm",
+        anim: "animate__jackInTheBox",
+        pops: [{ text: "?!", top: "12%", left: "12%", bg: "#ff9f1c" }, { text: "OOPS!", top: "74%", right: "10%", bg: "#fde0dc" }]
+      },
+      7: {
+        badge: "7 أخطاء متتالية",
+        title: "حتي مش عارف تهبد صح",
+        sub: "حتى قانون الاحتمالات 50/50 مستغرب منك يا بطل! 😂",
+        btn: "يا عم حظي وحش!",
+        rays: "rays-red",
+        anim: "animate__rubberBand",
+        pops: [{ text: "BOOM!", top: "12%", left: "6%", bg: "#ff756b" }, { text: "POW!", top: "16%", right: "8%", bg: "#ffe66d" }, { text: "CRASH!", bottom: "14%", left: "12%", bg: "#ff9f1c" }]
+      },
+      10: {
+        badge: "🏆 رقم قياسي جديد · 10 أخطاء متتالية",
+        title: "حقق رقم قياسي في سلسله الاخطاء كمل وهتكسب معانا سمر مجاني",
+        sub: "مبروك يا وحش، كسبت معانا لقب «ملك الكورس الصيفي» بجدارة!",
+        btn: "مش عايز السمر!",
+        rays: "rays-gold",
+        anim: "animate__tada",
+        pops: [{ text: "NEW RECORD!", top: "10%", left: "50%", bg: "#ffd43b" }, { text: "🎉", top: "24%", left: "12%", bg: "#fff" }, { text: "🏆", bottom: "18%", right: "12%", bg: "#fff" }]
+      },
+      12: {
+        badge: "🚨 إنذار أحمر · 12 خطأ متتالي",
+        title: "خخخخخخخخخ روح زاكر ياعلق",
+        sub: "الإنذار ضرب في اللجنة كلها! افتح الملزمة حالًا قبل الكارثة!",
+        btn: "رايح أذاكر والله!",
+        rays: "rays-red",
+        anim: "animate__bounceInDown",
+        pops: [{ text: "ALERT!", top: "12%", left: "8%", bg: "#ff2a2a" }, { text: "KABOOM!", top: "14%", right: "8%", bg: "#ffe66d" }, { text: "🚨", bottom: "12%", left: "14%", bg: "#fff" }]
+      },
+      15: {
+        badge: "⛔ 15 خطأ متتالي · انتهت المحاولة",
+        title: "وربنا منتا مكمل",
+        sub: "خلاص كده يا نجم، جاري قفل الصفحة عليك 😂!",
+        btn: "إنهاء المعاينة والعودة للاختبار",
+        rays: "rays-red",
+        anim: "animate__zoomIn",
+        pops: [{ text: "KO!", top: "12%", left: "10%", bg: "#ff2a2a" }, { text: "GAME OVER!", top: "14%", right: "8%", bg: "#ffe66d" }, { text: "LOCKED!", bottom: "14%", left: "50%", bg: "#fff" }]
+      }
+    };
+
+    // Custom Cartoon SVG Mascots for Correct Answer Streaks (4 → 50)
+    function getRightMascotSVG(level) {
+      if (level === 4) {
+        return `<svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+          <g style="transform-origin:110px 150px; animation: flameFlicker 0.42s ease-in-out infinite alternate;">
+            <path d="M52 146 Q30 92 72 64 Q66 28 110 8 Q154 28 148 64 Q190 92 168 146 Q142 174 110 170 Q78 174 52 146 Z" fill="#ff5400" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M68 142 Q54 96 86 76 Q84 44 110 26 Q136 44 134 76 Q166 96 152 142 Z" fill="#ff9e00" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <circle cx="110" cy="108" r="46" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <path d="M78 88 L98 96" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          <path d="M142 88 L122 96" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="92" cy="102" r="9" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="128" cy="102" r="9" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="92" cy="102" r="4.5" fill="#d13f2c"/>
+          <circle cx="128" cy="102" r="4.5" fill="#d13f2c"/>
+          <path d="M84 124 Q110 150 136 124 Z" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <text x="36" y="48" font-size="22" style="animation: sparkTwinkle 0.8s infinite;">🔥</text>
+          <text x="164" y="48" font-size="22" style="animation: sparkTwinkle 0.8s 0.3s infinite;">🔥</text>
+        </svg>`;
+      }
+      if (level === 8) {
+        return `<svg viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="96" r="54" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <path d="M118 62 Q132 50 146 62" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          <path d="M62 78 L104 78 L100 104 Q82 112 66 102 Z" fill="#14213d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M116 78 L158 78 L154 102 Q138 112 120 104 Z" fill="#14213d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="104" y1="84" x2="116" y2="84" stroke="#111" stroke-width="5"/>
+          <line x1="72" y1="82" x2="82" y2="100" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="126" y1="82" x2="136" y2="100" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+          <path d="M84 126 Q114 134 136 116" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <g style="transform-origin:170px 44px; animation: sparkTwinkle 1.1s infinite;">
+            <path d="M170 28 L174 40 L186 44 L174 48 L170 60 L166 48 L154 44 L166 40 Z" fill="#ffd43b" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <g style="transform-origin:42px 58px; animation: sparkTwinkle 1.1s 0.4s infinite;">
+            <path d="M42 46 L45 55 L54 58 L45 61 L42 70 L39 61 L30 58 L39 55 Z" fill="#4cc9f0" stroke="#111" stroke-width="2.2"/>
+          </g>
+        </svg>`;
+      }
+      if (level === 14) {
+        return `<svg viewBox="0 0 260 190" xmlns="http://www.w3.org/2000/svg">
+          <g style="transform-origin:130px 150px; animation: flameFlicker 0.34s ease-in-out infinite alternate;">
+            <path d="M56 154 Q26 90 76 58 Q74 18 130 6 Q186 18 184 58 Q234 90 204 154 Z" fill="#d13f2c" stroke="#111" stroke-width="4"/>
+            <path d="M78 148 Q56 96 96 68 Q94 34 130 22 Q166 34 164 68 Q204 96 182 148 Z" fill="#ff9f1c" stroke="#111" stroke-width="3"/>
+          </g>
+          <g style="transform-origin:78px 132px; animation: muscleFlexL 0.75s ease-in-out infinite;">
+            <path d="M78 130 L42 130 Q18 128 20 96 L28 66 Q38 56 48 66 L44 92 Q66 78 78 106 Z" fill="#ffe66d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M40 100 Q52 90 64 102" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g style="transform-origin:182px 132px; animation: muscleFlexR 0.75s ease-in-out infinite;">
+            <path d="M182 130 L218 130 Q242 128 240 96 L232 66 Q222 56 212 66 L216 92 Q194 78 182 106 Z" fill="#ffe66d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M220 100 Q208 90 196 102" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <circle cx="130" cy="108" r="46" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <rect x="86" y="72" width="88" height="16" rx="5" fill="#14213d" stroke="#111" stroke-width="3"/>
+          <text x="130" y="84" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="700" fill="#ffe66d">A+ BEAST</text>
+          <path d="M98 98 L118 104 M162 98 L142 104" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="110" cy="108" r="6" fill="#fff" stroke="#111" stroke-width="2.5"/>
+          <circle cx="150" cy="108" r="6" fill="#fff" stroke="#111" stroke-width="2.5"/>
+          <path d="M100 124 L160 124 Q152 146 130 146 Q108 146 100 124 Z" fill="#fff" stroke="#111" stroke-width="3.5"/>
+        </svg>`;
+      }
+      if (level === 18) {
+        return `<svg viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg">
+          <text x="26" y="54" font-family="IBM Plex Mono" font-size="34" font-weight="700" fill="#d13f2c" style="animation: floatPop 0.7s infinite alternate;">!</text>
+          <text x="172" y="54" font-family="IBM Plex Mono" font-size="34" font-weight="700" fill="#1d4e89" style="animation: floatPop 0.7s 0.25s infinite alternate;">?</text>
+          <circle cx="110" cy="98" r="52" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <circle cx="88" cy="88" r="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <circle cx="132" cy="88" r="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+          <circle cx="88" cy="88" r="4.5" fill="#111"/>
+          <circle cx="132" cy="88" r="4.5" fill="#111"/>
+          <path d="M72 64 Q88 50 104 62" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M116 62 Q132 50 148 64" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="110" cy="128" rx="18" ry="20" fill="#7a1c12" stroke="#111" stroke-width="3.5"/>
+          <ellipse cx="58" cy="116" rx="14" ry="22" transform="rotate(-14 58 116)" fill="#ffd166" stroke="#111" stroke-width="3.5"/>
+          <ellipse cx="162" cy="116" rx="14" ry="22" transform="rotate(14 162 116)" fill="#ffd166" stroke="#111" stroke-width="3.5"/>
+        </svg>`;
+      }
+      if (level === 25) {
+        return `<svg viewBox="0 0 230 190" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="106" cy="108" r="48" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <path d="M52 76 Q106 20 160 76 Z" fill="#8d5524" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M44 76 Q74 62 106 76 Q138 62 168 76 Q138 88 106 76 Q74 88 44 76 Z" fill="#c68642" stroke="#111" stroke-width="3.5"/>
+          <circle cx="106" cy="36" r="6" fill="#14213d" stroke="#111" stroke-width="2.5"/>
+          <line x1="72" y1="88" x2="100" y2="96" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="86" cy="102" rx="10" ry="5" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="90" cy="102" r="3.5" fill="#111"/>
+          <circle cx="128" cy="102" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
+          <circle cx="132" cy="102" r="6.5" fill="#111"/>
+          <path d="M84 134 Q102 126 120 134" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <g style="transform-origin:152px 136px; animation: wobbleMascot 1.4s ease-in-out infinite;">
+            <circle cx="130" cy="102" r="24" fill="rgba(155,246,255,0.42)" stroke="#14213d" stroke-width="5"/>
+            <line x1="147" y1="120" x2="176" y2="152" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+            <line x1="147" y1="120" x2="176" y2="152" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="180" y="64" font-family="IBM Plex Mono" font-size="24" font-weight="700" fill="#d13f2c" style="animation: sparkTwinkle 0.9s infinite;">???</text>
+        </svg>`;
+      }
+      if (level === 30) {
+        return `<svg viewBox="0 0 230 190" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="36,34 18,84 40,84 22,138 66,74 44,74" fill="#ffe66d" stroke="#111" stroke-width="3" style="animation: boltFlash 0.45s infinite;"/>
+          <polygon points="196,34 176,84 198,84 180,138 224,74 202,74" fill="#00bbf9" stroke="#111" stroke-width="3" style="animation: boltFlash 0.45s 0.2s infinite;"/>
+          <path d="M62 84 L48 48 L80 62 L88 18 L108 54 L120 12 L134 52 L158 24 L154 62 L182 48 L166 84" fill="#14213d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="115" cy="108" r="48" fill="#ffb703" stroke="#111" stroke-width="4.5"/>
+          <circle cx="92" cy="96" r="18" fill="#fff" stroke="#d13f2c" stroke-width="4"/>
+          <circle cx="138" cy="96" r="18" fill="#fff" stroke="#d13f2c" stroke-width="4"/>
+          <circle cx="92" cy="96" r="4" fill="#111"/>
+          <circle cx="138" cy="96" r="4" fill="#111"/>
+          <rect x="88" y="120" width="54" height="50" rx="18" fill="#7a1c12" stroke="#111" stroke-width="4"/>
+          <rect x="94" y="124" width="42" height="9" rx="3" fill="#fff"/>
+          <text x="115" y="185" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" font-weight="700" fill="#14213d">1000 IQ?</text>
+        </svg>`;
+      }
+      if (level === 40) {
+        return `<svg viewBox="0 0 230 185" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="115" cy="34" rx="44" ry="11" fill="none" stroke="#ffd43b" stroke-width="7"/>
+          <ellipse cx="115" cy="34" rx="44" ry="11" fill="none" stroke="#111" stroke-width="2.5"/>
+          <g style="transform-origin:164px 90px; animation: ribbonWave 1.1s ease-in-out infinite;">
+            <path d="M164 88 Q194 78 208 98 L194 106 Q178 96 164 98 Z" fill="#14213d" stroke="#111" stroke-width="3"/>
+            <path d="M164 92 Q186 112 204 126 L186 130 Q174 114 162 100 Z" fill="#d13f2c" stroke="#111" stroke-width="3"/>
+          </g>
+          <circle cx="115" cy="98" r="52" fill="#ffe66d" stroke="#111" stroke-width="4.5"/>
+          <rect x="61" y="76" width="108" height="28" rx="8" fill="#14213d" stroke="#111" stroke-width="3.5"/>
+          <text x="115" y="95" text-anchor="middle" font-family="Alexandria" font-size="12" font-weight="800" fill="#ffe66d">بدون نظر ✓</text>
+          <path d="M88 126 Q115 144 142 126" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="26" y="70" font-size="22" style="animation: sparkTwinkle 1s infinite;">✅</text>
+          <text x="174" y="56" font-size="20" style="animation: sparkTwinkle 1s 0.4s infinite;">✨</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 240 195" xmlns="http://www.w3.org/2000/svg">
+        <g style="transform-origin:120px 128px; animation: spinSpiral 8s linear infinite;">
+          <ellipse cx="120" cy="128" rx="92" ry="26" fill="none" stroke="#00bbf9" stroke-width="3.5" stroke-dasharray="10 6"/>
+        </g>
+        <circle cx="120" cy="134" r="46" fill="#1d4e89" stroke="#111" stroke-width="4.5"/>
+        <path d="M88 118 Q108 106 118 124 Q108 144 92 142 Z" fill="#52b788" stroke="#111" stroke-width="2.5"/>
+        <path d="M130 112 Q152 118 156 140 Q138 158 126 142 Z" fill="#52b788" stroke="#111" stroke-width="2.5"/>
+        <path d="M104 156 Q120 152 132 164 L118 176 Z" fill="#52b788" stroke="#111" stroke-width="2.2"/>
+        <g style="transform-origin:120px 66px; animation: brainPulse 1.1s ease-in-out infinite;">
+          <path d="M78 72 C62 72 60 44 82 40 C86 22 112 20 120 34 C128 20 154 22 158 40 C180 44 178 72 162 72 C158 88 134 90 120 82 C106 90 82 88 78 72 Z" fill="#ff9ebb" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M98 44 Q112 52 104 66 M142 44 Q128 52 136 66 M120 34 L120 80" fill="none" stroke="#c9184a" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="94,28 90,6 108,18 120,0 132,18 150,6 146,28" fill="#ffd43b" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        </g>
+        <text x="24" y="54" font-size="22" style="animation: sparkTwinkle 0.8s infinite;">⚡</text>
+        <text x="194" y="54" font-size="22" style="animation: sparkTwinkle 0.8s 0.3s infinite;">⚡</text>
+        <text x="36" y="168" font-size="20" style="animation: sparkTwinkle 1s 0.2s infinite;">👑</text>
+        <text x="186" y="168" font-size="20" style="animation: sparkTwinkle 1s 0.5s infinite;">✨</text>
+      </svg>`;
+    }
+
+    const RIGHT_MILESTONES = {
+      4: {
+        badge: "🔥 4 إجابات صحيحة متتالية",
+        title: "جااااااااااامد لسه بنسخن",
+        sub: "بداية نارية! كده الموتور بدأ يسخن، كمّل بنفس الرتم!",
+        btn: "لسه الجاي أقوى!",
+        rays: "rays-fire",
+        fireBorder: true,
+        anim: "animate__bounceIn",
+        pops: [{ text: "ON FIRE!", top: "14%", left: "8%", bg: "#ff9e00" }, { text: "🔥 جامد!", top: "16%", right: "10%", bg: "#ffe66d" }]
+      },
+      8: {
+        badge: "😎 8 إجابات صحيحة متتالية",
+        title: "ده اقل حاجه عندي",
+        sub: "الثقة في السما والنضارة راكبة صح — تواضع شوية علينا يا نجم!",
+        btn: "العادي بتاعي!",
+        rays: "rays-emerald",
+        fireBorder: false,
+        anim: "animate__flipInY",
+        pops: [{ text: "EASY!", top: "12%", left: "10%", bg: "#ffe66d" }, { text: "COOL 😎", bottom: "16%", right: "10%", bg: "#9bf6ff" }]
+      },
+      14: {
+        badge: "💪🔥 14 إجابة صحيحة متتالية",
+        title: "دححححححيح الدفعه",
+        sub: "عضلاتك المعرفية نورت اللجنة كلها! إنت بتذاكر من ورانا ولا إيه؟",
+        btn: "الامتحان في الجيب!",
+        rays: "rays-fire",
+        fireBorder: true,
+        anim: "animate__rubberBand",
+        pops: [{ text: "BEAST!", top: "12%", left: "8%", bg: "#ff5400" }, { text: "A+!", top: "16%", right: "10%", bg: "#ffd43b" }, { text: "💪", bottom: "16%", left: "14%", bg: "#fff" }]
+      },
+      18: {
+        badge: "😲 18 إجابة صحيحة متتالية",
+        title: "هبد ده ولا حظ ياملك",
+        sub: "لو ده هبد فإنت محتاج تتبروز في متحف الاحتمالات، ولو مذاكرة فإنت أسطورة!",
+        btn: "مذاكرة طبعًا!",
+        rays: "rays-warm",
+        fireBorder: false,
+        anim: "animate__wobble",
+        pops: [{ text: "WAIT WHAT?!", top: "12%", left: "8%", bg: "#ffe66d" }, { text: "WOW!", bottom: "16%", right: "10%", bg: "#d9f3e5" }]
+      },
+      25: {
+        badge: "🕵️ 25 إجابة صحيحة متتالية",
+        title: "انت مش طبيعي اكيد مبرشم",
+        sub: "الرادار قاري حاجة مش طبيعية، اعترف دلوقتي: الملزمة تحت الكيبورد؟",
+        btn: "والله بمجهودي!",
+        rays: "rays-gold",
+        fireBorder: false,
+        anim: "animate__fadeInDownBig",
+        pops: [{ text: "SUS!", top: "12%", left: "10%", bg: "#ff9f1c" }, { text: "DETECTED!", top: "16%", right: "8%", bg: "#dcebff" }]
+      },
+      30: {
+        badge: "🤯 30 إجابة صحيحة متتالية",
+        title: "خخخخخخخ انت الي حاطط الامتحان ولا ايه",
+        sub: "حتى الدكتور شخصيًا مش حافظ نموذج الإجابة بالتسلسل ده!",
+        btn: "سر المهنة بقى!",
+        rays: "rays-cosmic",
+        fireBorder: true,
+        isCosmic: true,
+        anim: "animate__tada",
+        pops: [{ text: "SHOCKED!", top: "10%", left: "8%", bg: "#ff2a2a" }, { text: "1000 IQ!", top: "14%", right: "8%", bg: "#ffe66d" }, { text: "⚡", bottom: "14%", left: "14%", bg: "#fff" }]
+      },
+      40: {
+        badge: "🙈 40 إجابة صحيحة متتالية",
+        title: "طب حل وانت مغمض قدر مشاعر الي حط الامتحان",
+        sub: "ارحم مصمم الاختبار يا بطل، الأسئلة بتعيط في الزاوية!",
+        btn: "طيب هفتح عين واحدة!",
+        rays: "rays-emerald",
+        fireBorder: false,
+        anim: "animate__zoomInUp",
+        pops: [{ text: "ZEN MASTER", top: "12%", left: "50%", bg: "#d9f3e5" }, { text: "OP!", bottom: "18%", left: "12%", bg: "#ffd43b" }]
+      },
+      50: {
+        badge: "🌍👑 50 إجابة صحيحة متتالية · إنجاز أسطوري",
+        title: "ربع دماغك واحتل العالم",
+        sub: "الكوكب كله بيحيّيك! رسميًا وصلت لمستوى مخلوقات تانية في إدارة الإنتاج!",
+        btn: "مستعد للامتحان!",
+        rays: "rays-cosmic",
+        fireBorder: true,
+        isCosmic: true,
+        anim: "animate__jackInTheBox",
+        pops: [{ text: "LEGEND!", top: "10%", left: "8%", bg: "#ffd43b" }, { text: "WORLD BOSS!", top: "14%", right: "8%", bg: "#00bbf9" }, { text: "👑", bottom: "14%", left: "50%", bg: "#fff" }]
+      }
+    };
+
+    // Update Hub Card & Header stats
+    function updateHubStats() {
+      const solved = Object.keys(answers).length;
+      const mcqSolved = Object.keys(mcqAnswers).length;
+      const totalQuestions = QUESTIONS.length + MCQ_QUESTIONS.length;
+      const totalSolved = solved + mcqSolved;
+      const totalCorrect = correctCount + mcqCorrectCount;
+      const acc = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+      const pct = Math.round((solved / QUESTIONS.length) * 100);
+      const mcqPct = Math.round((mcqSolved / MCQ_QUESTIONS.length) * 100);
+
+      document.getElementById('hubHdrSolved').textContent = `${totalSolved} / ${totalQuestions}`;
+      document.getElementById('hubHdrAcc').textContent = `${acc}%`;
+      document.getElementById('hubProgressText').textContent = `تمت الإجابة على ${solved} من ${QUESTIONS.length} سؤال`;
+      document.getElementById('hubProgressMini').textContent = `✓ ${correctCount} · ✗ ${wrongCount}`;
+      document.getElementById('hubMiniFill').style.width = `${pct}%`;
+
+      document.getElementById('hubMcqProgressText').textContent = `تمت الإجابة على ${mcqSolved} من ${MCQ_QUESTIONS.length} أسئلة`;
+      document.getElementById('hubMcqProgressMini').textContent = `✓ ${mcqCorrectCount} · ✗ ${mcqWrongCount}`;
+      document.getElementById('hubMcqMiniFill').style.width = `${mcqPct}%`;
+
+      const mcqStatusEl = document.getElementById('hubMcqStatus');
+      const mcqStatusText = document.getElementById('hubMcqStatusText');
+      const mcqCtaText = document.getElementById('hubMcqCtaText');
+      if (mcqStatusEl && mcqStatusText && mcqCtaText) {
+        mcqStatusEl.className = 'status-badge';
+        if (mcqSolved >= MCQ_QUESTIONS.length) {
+          mcqStatusText.textContent = `مكتمل (${mcqCorrectCount}/10) ✓`;
+          mcqCtaText.textContent = 'مراجعة النتيجة والأسئلة';
+        } else if (mcqSolved > 0) {
+          mcqStatusEl.classList.add('in-progress');
+          mcqStatusText.textContent = 'جاري الحل';
+          mcqCtaText.textContent = 'استكمل الاختبار الاختاري';
+        } else {
+          mcqStatusEl.classList.add('in-progress');
+          mcqStatusText.textContent = 'جاهز للبدء';
+          mcqCtaText.textContent = 'ابدأ الاختبار الاختاري الآن';
+        }
+      }
+
+      const statusEl = document.getElementById('hubCardStatus');
+      const statusText = document.getElementById('hubCardStatusText');
+      const ctaText = document.getElementById('hubCtaText');
+      statusEl.className = 'status-badge';
+
+      if (isLocked) {
+        statusEl.classList.add('locked');
+        statusText.textContent = 'مقفل 🔒';
+        ctaText.textContent = 'عرض الاختبار / فتح القفل';
+      } else if (solved >= QUESTIONS.length) {
+        statusText.textContent = 'مكتمل ✓';
+        ctaText.textContent = 'مراجعة النتيجة والأسئلة';
+      } else if (solved > 0) {
+        statusEl.classList.add('in-progress');
+        statusText.textContent = 'جاري الحل';
+        ctaText.textContent = 'استكمل الاختبار';
+      } else {
+        statusText.textContent = 'جاهز للبدء';
+        ctaText.textContent = 'ابدأ الاختبار الآن';
+      }
+    }
+
+    // Update Quiz HUD
+    function updateHUD() {
+      const answered = Object.keys(answers).length;
+      const remaining = QUESTIONS.length - answered;
+      const pct = (answered / QUESTIONS.length) * 100;
+
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('hdrCorrect').textContent = correctCount;
+      document.getElementById('hdrWrong').textContent = wrongCount;
+      document.getElementById('hdrRightStreak').textContent = rightStreak;
+      document.getElementById('hdrStreak').textContent = `${wrongStreak} / 15`;
+
+      document.getElementById('metaAnswered').textContent = answered;
+      document.getElementById('metaRemaining').textContent = remaining;
+      document.getElementById('metaMaxRightStreak').textContent = maxRightStreak;
+      document.getElementById('metaMaxStreak').textContent = maxStreak;
+
+      document.getElementById('fUnanswered').textContent = remaining;
+      document.getElementById('fRight').textContent = correctCount;
+      document.getElementById('fWrong').textContent = wrongCount;
+
+      const soundBtn = document.getElementById('soundToggleBtn');
+      soundBtn.textContent = soundOn ? '🔊 الصوت: شغال' : '🔇 الصوت: مكتوم';
+      soundBtn.classList.toggle('is-on', soundOn);
+
+      const autoBtn = document.getElementById('autoNextBtn');
+      autoBtn.textContent = autoNext ? '⏭ التنقل التلقائي: شغال' : '⏭ التنقل التلقائي: متوقف';
+      autoBtn.classList.toggle('is-on', autoNext);
+
+      const mcqSoundBtn = document.getElementById('mcqSoundToggleBtn');
+      if (mcqSoundBtn) {
+        mcqSoundBtn.textContent = soundOn ? '🔊 الصوت: شغال' : '🔇 الصوت: مكتوم';
+        mcqSoundBtn.classList.toggle('is-on', soundOn);
+      }
+      const mcqAutoBtn = document.getElementById('mcqAutoNextBtn');
+      if (mcqAutoBtn) {
+        mcqAutoBtn.textContent = autoNext ? '⏭ التنقل التلقائي: شغال' : '⏭ التنقل التلقائي: متوقف';
+        mcqAutoBtn.classList.toggle('is-on', autoNext);
+      }
+
+      applyAnimMode();
+
+      const rPill = document.getElementById('pillRightStreak');
+      if (rPill) {
+        rPill.classList.remove('r-heat-1', 'r-heat-2', 'r-heat-3', 'r-heat-4');
+        if (rightStreak >= 14) rPill.classList.add('r-heat-4');
+        else if (rightStreak >= 8) rPill.classList.add('r-heat-3');
+        else if (rightStreak >= 4) rPill.classList.add('r-heat-2');
+        else if (rightStreak >= 2) rPill.classList.add('r-heat-1');
+      }
+
+      const pill = document.getElementById('pillStreak');
+      pill.classList.remove('heat-1', 'heat-2', 'heat-3', 'heat-4');
+      if (wrongStreak >= 10) pill.classList.add('heat-4');
+      else if (wrongStreak >= 7) pill.classList.add('heat-3');
+      else if (wrongStreak >= 4) pill.classList.add('heat-2');
+      else if (wrongStreak >= 2) pill.classList.add('heat-1');
+
+      document.getElementById('sumScore').textContent = `${correctCount} / ${QUESTIONS.length}`;
+      const scorePct = answered ? Math.round((correctCount / QUESTIONS.length) * 100) : 0;
+      document.getElementById('sumPct').textContent = `${scorePct}%`;
+      document.getElementById('sumWrong').textContent = wrongCount;
+      document.getElementById('sumMaxStreak').textContent = maxStreak;
+
+      if (answered === QUESTIONS.length) {
+        const titleEl = document.getElementById('summaryTitle');
+        const subEl = document.getElementById('summarySubtitle');
+        if (scorePct >= 90) {
+          titleEl.textContent = "👑 يا برنس الدفعة! أداء أسطوري!";
+          subEl.textContent = "مستوى يشرّف والله، ادخل الامتحان وإنت حاطط رجل على رجل.";
+        } else if (scorePct >= 75) {
+          titleEl.textContent = "🔥 ممتاز جدًا! شوية مراجعة وهتقفل!";
+          subEl.textContent = "راجع بس الأسئلة الحمراء اللي غلطت فيها وهتبقى في السليم.";
+        } else if (scorePct >= 50) {
+          titleEl.textContent = "😅 على الحافة يا فنان!";
+          subEl.textContent = "نجحت بس محتاجين لفة سريعة على الملزمة قبل اللجنة.";
+        } else {
+          titleEl.textContent = "📚 واضح إنك كنت بتجرب الحظ!";
+          subEl.textContent = "ولا يهمك، عيد الاختبار بعد ما تقرأ الملزمة وهتشوف الفرق.";
+        }
+      }
+      updateHubStats();
+    }
+
+    function popCounter(id, isShake = false) {
+      if (!animOn || typeof gsap === 'undefined') return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isShake) {
+        gsap.fromTo(el, { x: -6 }, { x: 0, duration: 0.4, ease: "elastic.out(2, 0.25)", clearProps: "transform" });
+      } else {
+        gsap.fromTo(el, { scale: 1.3 }, { scale: 1, duration: 0.42, ease: "back.out(2.2)", clearProps: "transform" });
+      }
+    }
+
+    function applyAnimMode() {
+      document.body.classList.toggle('no-anim', !animOn);
+      ['animToggleBtn', 'mcqAnimToggleBtn', 'hubAnimToggleBtn'].forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.textContent = animOn ? '✨ الأنيميشن: شغال' : '🚫 الأنيميشن: متوقف';
+        btn.classList.toggle('is-on', animOn);
+        btn.classList.toggle('is-off', !animOn);
+      });
+    }
+
+    function toggleAnimations() {
+      animOn = !animOn;
+      saveState();
+      applyAnimMode();
+    }
+
+    // SPA View Switcher with Cinematic 3-Strip Curtain
+    function setActiveViewInstant(viewName) {
+      const hub = document.getElementById('hubView');
+      const quiz = document.getElementById('quizView');
+      const mcq = document.getElementById('mcqView');
+      hub.classList.remove('active-view');
+      quiz.classList.remove('active-view');
+      mcq.classList.remove('active-view');
+      document.body.classList.remove('page-locked');
+      document.getElementById('lockOverlay').classList.remove('open');
+
+      if (viewName === 'quiz') {
+        quiz.classList.add('active-view');
+        if (location.hash !== '#quiz') history.replaceState(null, '', '#quiz');
+        if (isLocked) triggerLockScreen();
+      } else if (viewName === 'mcq') {
+        mcq.classList.add('active-view');
+        if (location.hash !== '#mcq') history.replaceState(null, '', '#mcq');
+        updateMcqHUD();
+        renderMcqQuestions();
+      } else {
+        hub.classList.add('active-view');
+        if (location.hash !== '#hub') history.replaceState(null, '', '#hub');
+        updateHubStats();
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function navigateTo(viewName) {
+      if (isNavigating) return;
+      isNavigating = true;
+
+      const curtain = document.getElementById('transitionCurtain');
+      const strips = curtain.querySelectorAll('.curtain-strip');
+      const labelWrap = document.getElementById('curtainLabelWrap');
+      const labelText = document.getElementById('curtainText');
+      labelText.textContent = viewName === 'quiz'
+        ? 'جارٍ فتح: أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات'
+        : viewName === 'mcq'
+          ? 'جارٍ فتح: أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات'
+          : 'جارٍ العودة إلى: إدارة الإنتاج والعمليات';
+
+      if (!animOn || typeof gsap === 'undefined') {
+        setActiveViewInstant(viewName);
+        isNavigating = false;
+        return;
+      }
+
+      curtain.classList.add('is-active');
+      const tl = gsap.timeline({
+        onComplete: () => {
+          curtain.classList.remove('is-active');
+          isNavigating = false;
+        }
+      });
+
+      const fromX = viewName === 'hub' ? '-100%' : '100%';
+      const toX = viewName === 'hub' ? '100%' : '-100%';
+
+      tl.set(strips, { x: fromX })
+        .set(labelWrap, { opacity: 0, scale: 0.9 })
+        .to(strips, { x: '0%', duration: 0.38, stagger: 0.06, ease: 'power3.inOut' })
+        .to(labelWrap, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(1.7)' }, '-=0.14')
+        .add(() => setActiveViewInstant(viewName))
+        .to(labelWrap, { opacity: 0, scale: 0.94, duration: 0.16 }, '+=0.22')
+        .to(strips, { x: toX, duration: 0.38, stagger: { amount: 0.12, from: 'end' }, ease: 'power3.inOut' });
+    }
+
+    // Hub Card Tactile Press + Ripple + Confetti + Launch
+    function bindHubCardLaunch(cardId, targetView) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const launch = (ev) => {
+        if (isNavigating) return;
+        sfxCardLaunch();
+        if (!animOn) {
+          navigateTo(targetView);
+          return;
+        }
+        card.classList.add('is-pressing');
+
+        // Spawn comic ripple at pointer position (or center on keyboard trigger)
+        const rect = card.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.45;
+        const ripple = document.createElement('span');
+        ripple.className = 'card-ripple';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        const clientX = (ev && typeof ev.clientX === 'number' && ev.clientX > 0) ? ev.clientX : rect.left + rect.width / 2;
+        const clientY = (ev && typeof ev.clientY === 'number' && ev.clientY > 0) ? ev.clientY : rect.top + rect.height / 2;
+        ripple.style.left = (clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (clientY - rect.top - size / 2) + 'px';
+        card.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        // Quick confetti pop
+        safeConfetti({
+          particleCount: 30,
+          spread: 60,
+          origin: {
+            x: Math.min(0.95, Math.max(0.05, clientX / window.innerWidth)),
+            y: Math.min(0.95, Math.max(0.05, clientY / window.innerHeight))
+          },
+          colors: targetView === 'mcq' ? ['#1d4e89', '#0f4c5c', '#ffe66d', '#fff'] : ['#d13f2c', '#14213d', '#ffe66d', '#1b6b46']
+        });
+
+        setTimeout(() => {
+          card.classList.remove('is-pressing');
+          navigateTo(targetView);
+        }, 210);
+      };
+
+      card.addEventListener('click', launch);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          launch(e);
+        }
+      });
+    }
+
+    function setupHubCard() {
+      bindHubCardLaunch('hubQuizCard', 'quiz');
+      bindHubCardLaunch('hubMcqCard', 'mcq');
+    }
+
+    // Render all 82 True/False Question Cards
+    function renderQuestions() {
+      const list = document.getElementById('questionsList');
+      if (!list) return;
+      const term = searchTerm.trim().toLowerCase();
+
+      const filtered = QUESTIONS.filter(q => {
+        const chosen = answers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isRight = isAnswered && chosen === q.ans;
+        const isWrong = isAnswered && chosen !== q.ans;
+
+        if (currentFilter === 'unanswered' && isAnswered) return false;
+        if (currentFilter === 'right' && !isRight) return false;
+        if (currentFilter === 'wrong' && !isWrong) return false;
+
+        if (term) {
+          const hay = `${q.id} س${q.id} ${q.text}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">لا توجد أسئلة مطابقة للفلتر أو البحث الحالي.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(q => {
+        const chosen = answers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isRight = isAnswered && chosen === q.ans;
+        const cardState = isAnswered ? (isRight ? 'answered-right' : 'answered-wrong') : '';
+        const conflictCls = q.conflict ? 'is-conflict-card' : '';
+        const qNum = String(q.id).padStart(2, '0');
+
+        let trueClass = 'tf-btn btn-true';
+        let falseClass = 'tf-btn btn-false';
+        if (isAnswered) {
+          if (chosen === true) trueClass += isRight ? ' chosen-right' : ' chosen-wrong';
+          if (chosen === false) falseClass += isRight ? ' chosen-right' : ' chosen-wrong';
+          if (!isRight && q.ans === true) trueClass += ' hint-right';
+          if (!isRight && q.ans === false) falseClass += ' hint-right';
+        }
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+          const animCls = animOn ? 'animate__animated animate__fadeInUp animate__faster' : '';
+          if (isRight) {
+            const cheer = CHEERS[q.id % CHEERS.length];
+            feedbackHtml = `<div class="q-feedback right show ${animCls}">
+              ✓ إجابة صحيحة! — <span>${cheer}</span>
+              ${q.note ? `<span class="fb-note">${q.note}</span>` : ''}
+            </div>`;
+          } else {
+            const rightLabel = q.ans ? '(صح ✓)' : '(غلط ✗)';
+            feedbackHtml = `<div class="q-feedback wrong show ${animCls}">
+              ✗ إجابة خاطئة! — الإجابة الصحيحة هي: <strong>${rightLabel}</strong>
+              ${q.note ? `<span class="fb-note">${q.note}</span>` : ''}
+            </div>`;
+          }
+        }
+
+        const conflictBadge = q.conflict ? `<span class="conflict-pill">⚠ تعارض س8/س17</span>` : '';
+
+        return `
+          <article class="q-card ${cardState} ${conflictCls}" id="q-card-${q.id}">
+            <div class="q-main-row">
+              <div class="q-content">
+                <span class="q-badge">س ${qNum}</span>
+                <div class="q-text">${q.text}${conflictBadge}</div>
+              </div>
+              <div class="q-buttons">
+                <button type="button" class="${trueClass}" ${isAnswered ? 'disabled' : ''} onclick="answerQuestion(${q.id}, true, this)">
+                  <span>✓</span> صح
+                </button>
+                <button type="button" class="${falseClass}" ${isAnswered ? 'disabled' : ''} onclick="answerQuestion(${q.id}, false, this)">
+                  <span>✗</span> غلط
+                </button>
+              </div>
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Handle True/False Question Answer Click
+    function answerQuestion(id, chosenVal, btnEl) {
+      if (isLocked || answers[id] !== undefined) return;
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+
+      answers[id] = chosenVal;
+      const isRight = chosenVal === q.ans;
+
+      const rect = btnEl.getBoundingClientRect();
+      const originX = (rect.left + rect.width / 2) / window.innerWidth;
+      const originY = (rect.top + rect.height / 2) / window.innerHeight;
+
+      if (isRight) {
+        correctCount++;
+        wrongStreak = 0;
+        rightStreak++;
+        if (rightStreak > maxRightStreak) maxRightStreak = rightStreak;
+        sfxCorrect();
+        popCounter('pillCorrect', false);
+        popCounter('pillRightStreak', false);
+        safeConfetti({
+          particleCount: 28,
+          spread: 55,
+          origin: { x: originX, y: originY },
+          colors: ['#1b6b46', '#52b788', '#ffe66d', '#fff']
+        });
+      } else {
+        wrongCount++;
+        wrongStreak++;
+        rightStreak = 0;
+        if (wrongStreak > maxStreak) maxStreak = wrongStreak;
+        sfxWrong();
+        popCounter('pillWrong', true);
+        popCounter('pillStreak', true);
+      }
+
+      saveState();
+      updateHUD();
+      renderQuestions();
+
+      const cardEl = document.getElementById(`q-card-${id}`);
+      if (!isRight && animOn && cardEl && typeof gsap !== 'undefined') {
+        gsap.fromTo(cardEl, { x: -10 }, { x: 0, duration: 0.48, ease: "elastic.out(2.2, 0.22)", clearProps: "transform" });
+      }
+
+      if (isRight && animOn && RIGHT_MILESTONES[rightStreak]) {
+        setTimeout(() => showRightStreakOverlay(rightStreak, false), 220);
+        return;
+      }
+
+      if (!isRight && MILESTONES[wrongStreak]) {
+        if (animOn) {
+          setTimeout(() => showStreakOverlay(wrongStreak, false), 220);
+        } else if (wrongStreak === 15) {
+          isLocked = true;
+          saveState();
+          updateHubStats();
+          triggerLockScreen();
+        }
+        return;
+      }
+
+      if (autoNext) {
+        setTimeout(() => jumpToNextAfter(id), 620);
+      }
+    }
+
+    function jumpToNextAfter(id) {
+      const next = QUESTIONS.find(q => q.id > id && answers[q.id] === undefined);
+      if (!next) return;
+      const el = document.getElementById(`q-card-${next.id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function jumpToFirstUnanswered() {
+      const first = QUESTIONS.find(q => answers[q.id] === undefined);
+      if (!first) return;
+      if (currentFilter !== 'all' && currentFilter !== 'unanswered') setFilter('all');
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${first.id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === filter);
+      });
+      renderQuestions();
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      saveState();
+      updateHUD();
+    }
+
+    function toggleAutoNext() {
+      autoNext = !autoNext;
+      saveState();
+      updateHUD();
+    }
+
+    function resetQuiz() {
+      answers = {};
+      correctCount = 0;
+      wrongCount = 0;
+      wrongStreak = 0;
+      maxStreak = 0;
+      rightStreak = 0;
+      maxRightStreak = 0;
+      isLocked = false;
+      currentFilter = 'all';
+      searchTerm = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === 'all');
+      });
+      document.getElementById('summaryTitle').textContent = 'ملخص نتيجتك في الاختبار';
+      document.getElementById('summarySubtitle').textContent = 'أجب عن جميع الأسئلة الـ 82 ليظهر تقييمك النهائي الكوميدي!';
+      document.getElementById('lockOverlay').classList.remove('open');
+      document.body.classList.remove('page-locked');
+      saveState();
+      updateHUD();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function unlockAndReset() {
+      resetQuiz();
+    }
+
+    function backToHubFromLock() {
+      document.getElementById('lockOverlay').classList.remove('open');
+      document.body.classList.remove('page-locked');
+      navigateTo('hub');
+    }
+
+    // Fullscreen Right Streak Overlays (4, 8, 14, 18, 25, 30, 40, 50)
+    function showRightStreakOverlay(level, isPreview = false) {
+      const data = RIGHT_MILESTONES[level];
+      if (!data) return;
+
+      const overlay = document.getElementById('streakOverlay');
+      const card = document.getElementById('overlayCard');
+      const rays = document.getElementById('fxRays');
+      const siren = document.getElementById('fxSiren');
+      const fireBorder = document.getElementById('fxFireBorder');
+      const bursts = document.getElementById('fxBursts');
+      const closeBtn = document.getElementById('overlayCloseBtn');
+
+      document.getElementById('overlayBadge').textContent = data.badge;
+      document.getElementById('overlayMascot').innerHTML = getRightMascotSVG(level);
+      document.getElementById('overlayTitle').textContent = data.title;
+      document.getElementById('overlaySub').textContent = data.sub;
+      closeBtn.textContent = data.btn;
+      closeBtn.style.display = 'inline-block';
+
+      rays.className = 'fx-rays ' + data.rays;
+      rays.style.opacity = '1';
+      siren.style.display = 'none';
+      if (fireBorder) {
+        fireBorder.className = 'fx-fire-border' + (data.isCosmic ? ' is-cosmic' : '');
+        fireBorder.style.display = data.fireBorder ? 'block' : 'none';
+      }
+
+      bursts.innerHTML = data.pops.map(p => {
+        const pos = Object.entries(p)
+          .filter(([k]) => ['top','bottom','left','right'].includes(k))
+          .map(([k,v]) => `${k}:${v}`).join(';');
+        return `<div class="comic-pop" style="${pos}; background:${p.bg};">${p.text}</div>`;
+      }).join('');
+
+      const themeCls = 'is-right-theme' + (data.fireBorder ? ' is-fire-card' : '');
+      card.className = `overlay-card ${themeCls}` + (animOn || isPreview ? ` animate__animated ${data.anim}` : '');
+      overlay.classList.add('open');
+      sfxRightMilestone(level);
+
+      if (level === 4) {
+        safeConfetti({ particleCount: 90, spread: 85, origin: { y: 0.6 }, colors: ['#ff5400', '#ff9e00', '#ffe66d', '#d13f2c'] });
+      } else if (level === 8) {
+        safeConfetti({ particleCount: 70, angle: 60, spread: 60, origin: { x: 0, y: 0.6 }, colors: ['#ffd43b', '#14213d', '#4cc9f0', '#fff'] });
+        safeConfetti({ particleCount: 70, angle: 120, spread: 60, origin: { x: 1, y: 0.6 }, colors: ['#ffd43b', '#14213d', '#4cc9f0', '#fff'] });
+      } else if (level === 14) {
+        safeConfetti({ particleCount: 140, spread: 120, origin: { y: 0.5 }, colors: ['#ff5400', '#ffd43b', '#d13f2c', '#fff'] });
+      } else if (level === 18) {
+        safeConfetti({ particleCount: 95, spread: 95, origin: { y: 0.55 }, colors: ['#ffe66d', '#1b6b46', '#4cc9f0', '#ff756b'] });
+      } else if (level === 25) {
+        safeConfetti({ particleCount: 90, spread: 80, origin: { y: 0.45 }, colors: ['#14213d', '#c77dff', '#ffe66d', '#fff'] });
+      } else if (level === 30) {
+        if (animOn && typeof gsap !== 'undefined') {
+          gsap.fromTo('#pageWrapper', { x: -16 }, { x: 0, duration: 0.55, ease: "elastic.out(2.6, 0.18)", clearProps: "transform,filter" });
+        }
+        safeConfetti({ particleCount: 150, spread: 130, origin: { y: 0.5 }, colors: ['#ffe66d', '#00bbf9', '#ff2a2a', '#fff'] });
+      } else if (level === 40) {
+        safeConfetti({ particleCount: 130, spread: 100, origin: { y: 0.5 }, colors: ['#1b6b46', '#52b788', '#ffd43b', '#fff'] });
+      } else if (level === 50) {
+        const end = Date.now() + 1800;
+        (function frame() {
+          if (!animOn) return;
+          safeConfetti({ particleCount: 7, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#00bbf9', '#ffd43b', '#9b5de5', '#fff'] });
+          safeConfetti({ particleCount: 7, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#00bbf9', '#ffd43b', '#9b5de5', '#fff'] });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+    }
+
+    // Fullscreen Wrong Streak Overlays (3, 5, 7, 10, 12, 15)
+    function showStreakOverlay(level, isPreview = false) {
+      const data = MILESTONES[level];
+      if (!data) return;
+
+      const overlay = document.getElementById('streakOverlay');
+      const card = document.getElementById('overlayCard');
+      const rays = document.getElementById('fxRays');
+      const siren = document.getElementById('fxSiren');
+      const fireBorder = document.getElementById('fxFireBorder');
+      const bursts = document.getElementById('fxBursts');
+      const closeBtn = document.getElementById('overlayCloseBtn');
+
+      document.getElementById('overlayBadge').textContent = data.badge;
+      document.getElementById('overlayMascot').innerHTML = getMascotSVG(level);
+      document.getElementById('overlayTitle').textContent = data.title;
+      document.getElementById('overlaySub').textContent = data.sub;
+      closeBtn.textContent = isPreview && level === 15 ? 'إنهاء المعاينة والعودة للاختبار' : data.btn;
+      closeBtn.style.display = (!isPreview && level === 15) ? 'none' : 'inline-block';
+
+      rays.className = 'fx-rays ' + data.rays;
+      rays.style.opacity = '1';
+      siren.style.display = (level === 12 || level === 15) ? 'block' : 'none';
+      if (fireBorder) fireBorder.style.display = 'none';
+
+      bursts.innerHTML = data.pops.map(p => {
+        const pos = Object.entries(p)
+          .filter(([k]) => ['top','bottom','left','right'].includes(k))
+          .map(([k,v]) => `${k}:${v}`).join(';');
+        return `<div class="comic-pop" style="${pos}; background:${p.bg};">${p.text}</div>`;
+      }).join('');
+
+      card.className = 'overlay-card' + (animOn || isPreview ? ` animate__animated ${data.anim}` : '');
+      overlay.classList.add('open');
+      sfxMilestone(level);
+
+      if (level === 3) {
+        safeConfetti({ particleCount: 70, spread: 80, origin: { y: 0.55 }, colors: ['#ffe66d', '#4cc9f0', '#fff', '#d13f2c'] });
+      } else if (level === 5) {
+        safeConfetti({ particleCount: 55, angle: 60, spread: 60, origin: { x: 0, y: 0.65 } });
+        safeConfetti({ particleCount: 55, angle: 120, spread: 60, origin: { x: 1, y: 0.65 } });
+      } else if (level === 7) {
+        if (animOn && typeof gsap !== 'undefined') {
+          gsap.fromTo('#pageWrapper', { x: -14 }, { x: 0, duration: 0.55, ease: "elastic.out(2.5, 0.18)", clearProps: "transform,filter" });
+        }
+        safeConfetti({ particleCount: 110, spread: 110, origin: { y: 0.5 }, colors: ['#ff756b', '#ff9f1c', '#ffe66d', '#111'] });
+      } else if (level === 10) {
+        const end = Date.now() + 1400;
+        (function frame() {
+          if (!animOn) return;
+          safeConfetti({ particleCount: 6, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ffd43b', '#d13f2c', '#fff'] });
+          safeConfetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffd43b', '#d13f2c', '#fff'] });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      } else if (level === 12) {
+        if (animOn && typeof gsap !== 'undefined') {
+          gsap.fromTo(card, { x: -18 }, { x: 0, duration: 0.65, ease: "elastic.out(3, 0.15)", clearProps: "transform" });
+        }
+        safeConfetti({ particleCount: 140, spread: 125, origin: { y: 0.4 }, colors: ['#d13f2c', '#111', '#ff756b', '#ffe66d'] });
+      } else if (level === 15) {
+        const flash = document.getElementById('fxFlash');
+        if (animOn && typeof gsap !== 'undefined') {
+          gsap.fromTo(flash, { opacity: 0.95 }, { opacity: 0, duration: 0.75, ease: "power2.out" });
+          gsap.fromTo('#pageWrapper', { x: -20, y: 10 }, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(3, 0.16)", clearProps: "transform,filter" });
+        }
+        safeConfetti({ particleCount: 180, spread: 150, origin: { y: 0.5 }, colors: ['#ff2a2a', '#ff9f1c', '#ffe66d', '#111'] });
+
+        if (!isPreview) {
+          isLocked = true;
+          saveState();
+          updateHubStats();
+          setTimeout(() => {
+            closeStreakOverlay();
+            triggerLockScreen();
+          }, 2350);
+        }
+      }
+    }
+
+    function closeStreakOverlay() {
+      document.getElementById('streakOverlay').classList.remove('open');
+      document.getElementById('fxSiren').style.display = 'none';
+      const fireBorder = document.getElementById('fxFireBorder');
+      if (fireBorder) fireBorder.style.display = 'none';
+      document.getElementById('fxRays').style.opacity = '0';
+      document.getElementById('overlayCard').classList.remove('is-right-theme', 'is-fire-card');
+    }
+
+    function triggerLockScreen() {
+      document.getElementById('lockCorrect').textContent = correctCount;
+      document.getElementById('lockWrong').textContent = wrongCount;
+      document.getElementById('lockStreak').textContent = maxStreak;
+      document.getElementById('lockMascot').innerHTML = getMascotSVG(15);
+
+      const lock = document.getElementById('lockOverlay');
+      const lockCard = document.getElementById('lockCard');
+      lock.classList.add('open');
+      document.body.classList.add('page-locked');
+
+      if (animOn && typeof gsap !== 'undefined' && lockCard) {
+        gsap.fromTo(lockCard, { y: '-110%', scale: 0.9 }, { y: '0%', scale: 1, duration: 0.72, ease: "bounce.out", clearProps: "transform" });
+      }
+    }
+
+    // Search listener
+    document.getElementById('searchInput').addEventListener('input', function () {
+      searchTerm = this.value;
+      renderQuestions();
+    });
+
+    // ============================================================
+    // MCQ FUNCTIONS
+    // ============================================================
+    function updateMcqHUD() {
+      const answered = Object.keys(mcqAnswers).length;
+      const pct = (answered / MCQ_QUESTIONS.length) * 100;
+      const scorePct = answered ? Math.round((mcqCorrectCount / MCQ_QUESTIONS.length) * 100) : 0;
+
+      document.getElementById('mcqProgressBar').style.width = pct + '%';
+      document.getElementById('mcqHdrProgress').textContent = `${answered} / ${MCQ_QUESTIONS.length}`;
+      document.getElementById('mcqHdrCorrect').textContent = mcqCorrectCount;
+      document.getElementById('mcqHdrWrong').textContent = mcqWrongCount;
+      document.getElementById('mcqHdrRightStreak').textContent = mcqRightStreak;
+      document.getElementById('mcqHdrStreak').textContent = `${mcqWrongStreak} / ${MCQ_QUESTIONS.length}`;
+
+      const rPill = document.getElementById('mcqPillRightStreak');
+      if (rPill) {
+        rPill.classList.remove('r-heat-1', 'r-heat-2', 'r-heat-3', 'r-heat-4');
+        if (mcqRightStreak >= 8) rPill.classList.add('r-heat-3');
+        else if (mcqRightStreak >= 4) rPill.classList.add('r-heat-2');
+        else if (mcqRightStreak >= 2) rPill.classList.add('r-heat-1');
+      }
+
+      const pill = document.getElementById('mcqPillStreak');
+      if (pill) {
+        pill.classList.remove('heat-1', 'heat-2', 'heat-3', 'heat-4');
+        if (mcqWrongStreak >= 7) pill.classList.add('heat-4');
+        else if (mcqWrongStreak >= 5) pill.classList.add('heat-3');
+        else if (mcqWrongStreak >= 3) pill.classList.add('heat-2');
+        else if (mcqWrongStreak >= 2) pill.classList.add('heat-1');
+      }
+
+      const summaryCard = document.getElementById('mcqSummaryCard');
+      if (summaryCard) {
+        if (answered === MCQ_QUESTIONS.length) {
+          summaryCard.style.display = 'block';
+          document.getElementById('mcqSumScore').textContent = `${mcqCorrectCount} / ${MCQ_QUESTIONS.length}`;
+          document.getElementById('mcqSumPct').textContent = `${scorePct}%`;
+          document.getElementById('mcqSumCorrect').textContent = mcqCorrectCount;
+          document.getElementById('mcqSumWrong').textContent = mcqWrongCount;
+
+          const titleEl = document.getElementById('mcqSummaryTitle');
+          const subEl = document.getElementById('mcqSummarySubtitle');
+          if (scorePct >= 90) {
+            titleEl.textContent = "👑 يا برنس! قفّلت الاختيار من متعدد!";
+            subEl.textContent = "مستوى ممتاز جدًا، إجاباتك كلها دقيقة وواضحة.";
+          } else if (scorePct >= 70) {
+            titleEl.textContent = "🔥 أداء رائع جدًا!";
+            subEl.textContent = "راجع بس الأسئلة الحمراء وهتبقى جاهز 100%.";
+          } else if (scorePct >= 50) {
+            titleEl.textContent = "😅 كويس بس محتاج مراجعة بسيطة!";
+            subEl.textContent = "عيد الاختبار تاني بعد قراءة سريعة للتعريفات.";
+          } else {
+            titleEl.textContent = "📚 اقرأ الملزمة وجرّب تاني!";
+            subEl.textContent = "ولا يهمك، التكرار هيثبت الإجابات الصح بسرعة.";
+          }
+        } else {
+          summaryCard.style.display = 'none';
+        }
+      }
+
+      updateHubStats();
+    }
+
+    function renderMcqQuestions() {
+      const list = document.getElementById('mcqQuestionsList');
+      if (!list) return;
+
+      list.innerHTML = MCQ_QUESTIONS.map(q => {
+        const chosen = mcqAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isRight = isAnswered && chosen === q.ans;
+        const cardState = isAnswered ? (isRight ? 'answered-right' : 'answered-wrong') : '';
+        const qNum = String(q.id).padStart(2, '0');
+
+        const optsHtml = q.options.map(opt => {
+          let cls = 'mcq-opt-btn';
+          if (isAnswered) {
+            if (chosen === opt.key) cls += isRight ? ' chosen-right' : ' chosen-wrong';
+            else if (!isRight && opt.key === q.ans) cls += ' hint-right';
+          }
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerMcqQuestion(${q.id}, '${opt.key}', this)">
+              <span class="mcq-opt-letter">${opt.key}</span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+          const animCls = animOn ? 'animate__animated animate__fadeInUp animate__faster' : '';
+          if (isRight) {
+            const cheer = CHEERS[q.id % CHEERS.length];
+            feedbackHtml = `<div class="q-feedback right show ${animCls}">
+              ✓ إجابة صحيحة! — <span>${cheer}</span>
+            </div>`;
+          } else {
+            feedbackHtml = `<div class="q-feedback wrong show ${animCls}">
+              ✗ إجابة خاطئة! — الإجابة الصحيحة هي: <strong>(${q.ansLabel})</strong>
+            </div>`;
+          }
+        }
+
+        return `
+          <article class="q-card ${cardState}" id="mcq-card-${q.id}">
+            <div class="q-content">
+              <span class="q-badge">س ${qNum}</span>
+              <div class="q-text">${q.text}</div>
+            </div>
+            <div class="mcq-options-grid">${optsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function answerMcqQuestion(id, chosenKey, btnEl) {
+      if (mcqAnswers[id] !== undefined) return;
+      const q = MCQ_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+
+      mcqAnswers[id] = chosenKey;
+      const isRight = chosenKey === q.ans;
+
+      const rect = btnEl.getBoundingClientRect();
+      const originX = (rect.left + rect.width / 2) / window.innerWidth;
+      const originY = (rect.top + rect.height / 2) / window.innerHeight;
+
+      if (isRight) {
+        mcqCorrectCount++;
+        mcqWrongStreak = 0;
+        mcqRightStreak++;
+        if (mcqRightStreak > mcqMaxRightStreak) mcqMaxRightStreak = mcqRightStreak;
+        sfxCorrect();
+        popCounter('mcqPillCorrect', false);
+        popCounter('mcqPillRightStreak', false);
+        safeConfetti({
+          particleCount: 28,
+          spread: 55,
+          origin: { x: originX, y: originY },
+          colors: ['#1b6b46', '#52b788', '#ffe66d', '#fff']
+        });
+      } else {
+        mcqWrongCount++;
+        mcqWrongStreak++;
+        mcqRightStreak = 0;
+        if (mcqWrongStreak > mcqMaxStreak) mcqMaxStreak = mcqWrongStreak;
+        sfxWrong();
+        popCounter('mcqPillWrong', true);
+        popCounter('mcqPillStreak', true);
+      }
+
+      saveMcqState();
+      updateMcqHUD();
+      renderMcqQuestions();
+
+      const cardEl = document.getElementById(`mcq-card-${id}`);
+      if (!isRight && animOn && cardEl && typeof gsap !== 'undefined') {
+        gsap.fromTo(cardEl, { x: -10 }, { x: 0, duration: 0.48, ease: "elastic.out(2.2, 0.22)", clearProps: "transform" });
+      }
+
+      if (isRight && animOn && [4, 8].includes(mcqRightStreak)) {
+        setTimeout(() => showRightStreakOverlay(mcqRightStreak, false), 220);
+        return;
+      }
+
+      if (!isRight && animOn && [3, 5, 7, 10].includes(mcqWrongStreak)) {
+        setTimeout(() => showStreakOverlay(mcqWrongStreak, true), 220);
+        return;
+      }
+
+      if (autoNext) {
+        setTimeout(() => jumpToNextMcqAfter(id), 620);
+      }
+    }
+
+    function jumpToNextMcqAfter(id) {
+      const next = MCQ_QUESTIONS.find(q => q.id > id && mcqAnswers[q.id] === undefined);
+      if (!next) return;
+      const el = document.getElementById(`mcq-card-${next.id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetMcqQuiz() {
+      mcqAnswers = {};
+      mcqCorrectCount = 0;
+      mcqWrongCount = 0;
+      mcqWrongStreak = 0;
+      mcqMaxStreak = 0;
+      mcqRightStreak = 0;
+      mcqMaxRightStreak = 0;
+      saveMcqState();
+      updateMcqHUD();
+      renderMcqQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Boot Application safely
+    try {
+      loadState();
+      loadMcqState();
+      applyAnimMode();
+      setupHubCard();
+      updateHUD();
+      updateMcqHUD();
+      renderQuestions();
+      renderMcqQuestions();
+      if (location.hash === '#quiz') {
+        setActiveViewInstant('quiz');
+      } else if (location.hash === '#mcq') {
+        setActiveViewInstant('mcq');
+      } else {
+        setActiveViewInstant('hub');
+      }
+    } catch (err) {
+      console.error('Initialization error:', err);
+      const hub = document.getElementById('hubView');
+      if (hub) hub.classList.add('active-view');
+    }
+  </script>
+</body>
+</html>
