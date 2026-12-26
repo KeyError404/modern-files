@@ -11,11 +11,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <style>
-    
-
-
-
-    
     :root {
       --bg-yellow: #ffe66d;
       --bg-yellow-deep: #ffd43b;
@@ -42,8 +37,6 @@
       --font-en: 'Patrick Hand', 'Marhey', sans-serif;
       --font-mono: 'IBM Plex Mono', monospace;
     }
-
-
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -1553,6 +1546,347 @@
       .nav-brand { font-size: 0.82rem; padding: 5px 10px; }
       .counter-pill { font-size: 0.76rem; padding: 4px 9px; }
     }
+
+    /* Icon Buttons & Settings Gear */
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .nav-ico {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn-settings-gear {
+      display: none;
+      background: var(--card-cream);
+      color: var(--head-navy);
+    }
+
+    .btn-settings-gear:hover {
+      background: var(--head-navy);
+      color: #ffe66d;
+    }
+
+    .btn-settings-gear:hover .nav-ico {
+      transform: rotate(35deg);
+      transition: transform 0.25s ease;
+    }
+
+    .counter-pill .c-ico {
+      line-height: 1;
+    }
+
+    /* Compact Single-Row Mobile Header (<= 768px) */
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 6px 8px;
+      }
+
+      .top-nav-inner {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+      }
+
+      .nav-brand-group {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .nav-brand-en {
+        display: none;
+      }
+
+      #quizView .nav-brand,
+      #mcqView .nav-brand {
+        display: none;
+      }
+
+      #hubView .nav-brand {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+        border-width: 2px;
+        box-shadow: 1.5px 1.5px 0 #111;
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-counters {
+        flex: 1;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      #hubView .hud-counters {
+        flex: 0 1 auto;
+        justify-content: flex-end;
+      }
+
+      .counter-pill.hide-mobile {
+        display: none;
+      }
+
+      .counter-pill {
+        padding: 3px 6px;
+        font-size: 0.72rem;
+        gap: 3px;
+        border-width: 2px;
+        box-shadow: 1.5px 1.5px 0 #111;
+        line-height: 1.25;
+        flex-shrink: 1;
+      }
+
+      .counter-pill .c-label {
+        display: none;
+      }
+
+      .counter-pill .c-ico {
+        font-size: 0.78rem;
+      }
+
+      .counter-pill .num {
+        font-size: 0.75rem;
+        letter-spacing: -0.3px;
+      }
+
+      .nav-actions {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .desktop-setting-btn {
+        display: none !important;
+      }
+
+      .btn-back-hub,
+      .btn-reset-quiz,
+      .btn-settings-gear {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        padding: 0;
+        border-radius: 10px;
+        border-width: 2px;
+        box-shadow: 1.5px 1.5px 0 #111;
+        flex-shrink: 0;
+      }
+
+      .btn-back-hub .btn-text,
+      .btn-reset-quiz .btn-text {
+        display: none;
+      }
+    }
+
+    /* Ultra-narrow Phones (<= 375px) */
+    @media (max-width: 375px) {
+      .top-nav {
+        padding: 5px 6px;
+      }
+
+      .top-nav-inner {
+        gap: 3px;
+      }
+
+      #hubView .nav-brand {
+        font-size: 0.66rem;
+        padding: 3px 6px;
+        max-width: 118px;
+      }
+
+      .hud-counters {
+        gap: 3px;
+      }
+
+      .counter-pill {
+        padding: 3px 5px;
+        gap: 2px;
+      }
+
+      .counter-pill .c-ico {
+        font-size: 0.72rem;
+      }
+
+      .counter-pill .num {
+        font-size: 0.7rem;
+      }
+
+      .btn-back-hub,
+      .btn-reset-quiz,
+      .btn-settings-gear {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+        border-radius: 8px;
+      }
+
+      .btn-back-hub .nav-ico,
+      .btn-reset-quiz .nav-ico,
+      .btn-settings-gear .nav-ico {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    /* Settings Popup Modal */
+    .settings-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9900;
+      background: rgba(20, 33, 61, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .settings-modal.open {
+      display: flex;
+    }
+
+    .settings-card {
+      background: var(--card-white);
+      border: 3.5px solid #111;
+      border-radius: 24px;
+      box-shadow: 9px 9px 0 #111;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      animation: settingsPop 0.22s ease-out;
+    }
+
+    @keyframes settingsPop {
+      from { transform: scale(0.92) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2.5px dashed #111;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .settings-head h3 {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--head-navy);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid #111;
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .settings-close-x:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #111;
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-cream);
+      border: 2.5px solid #111;
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 3px 3px 0 #111;
+    }
+
+    .settings-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .settings-row-title {
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--head-navy);
+      line-height: 1.35;
+    }
+
+    .settings-row-desc {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--sub-teal);
+      line-height: 1.5;
+    }
+
+    .settings-toggle-btn {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border: 2px solid #111;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 #111;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .settings-toggle-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #111;
+    }
+
+    .settings-toggle-btn.is-on {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .settings-toggle-btn.is-off {
+      background: var(--accent-coral-soft);
+      color: #7a1c12;
+    }
   </style>
 </head>
 <body>
@@ -1571,15 +1905,23 @@
           </div>
 
           <div class="hud-counters">
-            <div class="counter-pill counter-blue">
-              <span>📊 المحلول:</span>
-              <span class="num" id="hubHdrSolved">0 / 92</span>
+            <div class="counter-pill counter-blue" title="إجمالي الأسئلة المحلولة">
+              <span class="c-ico">📊</span>
+              <span class="c-label"> المحلول:</span>
+              <span class="num" id="hubHdrSolved">0/92</span>
             </div>
-            <div class="counter-pill counter-correct">
-              <span>🎯 الدقة:</span>
+            <div class="counter-pill counter-correct" title="نسبة الدقة">
+              <span class="c-ico">🎯</span>
+              <span class="c-label"> الدقة:</span>
               <span class="num" id="hubHdrAcc">0%</span>
             </div>
-            <button type="button" class="nav-btn is-on" id="hubAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="hubAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </header>
@@ -1737,34 +2079,56 @@
       <header class="top-nav" aria-label="شريط الإحصائيات والتحكم">
         <div class="top-nav-inner">
           <div class="nav-brand-group">
-            <button type="button" class="nav-btn btn-home" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+            <button type="button" class="nav-btn btn-home btn-back-hub" onclick="navigateTo('hub')" aria-label="العودة للهاب" title="العودة للهاب">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+              <span class="btn-text">العودة للهاب</span>
+            </button>
             <span class="nav-brand">أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</span>
           </div>
 
           <div class="hud-counters">
-            <div class="counter-pill counter-correct" id="pillCorrect">
-              <span>✓ صح:</span>
+            <div class="counter-pill counter-correct" id="pillCorrect" title="الإجابات الصحيحة">
+              <span class="c-ico">✓</span>
+              <span class="c-label"> صح:</span>
               <span class="num" id="hdrCorrect">0</span>
             </div>
-            <div class="counter-pill counter-wrong" id="pillWrong">
-              <span>✗ غلط:</span>
+            <div class="counter-pill counter-wrong" id="pillWrong" title="الإجابات الخاطئة">
+              <span class="c-ico">✗</span>
+              <span class="c-label"> غلط:</span>
               <span class="num" id="hdrWrong">0</span>
             </div>
-            <div class="counter-pill counter-right-streak" id="pillRightStreak">
-              <span>⚡ صح متتالي:</span>
+            <div class="counter-pill counter-right-streak" id="pillRightStreak" title="الصح المتتالي">
+              <span class="c-ico">⚡</span>
+              <span class="c-label"> صح متتالي:</span>
               <span class="num" id="hdrRightStreak">0</span>
             </div>
-            <div class="counter-pill counter-streak" id="pillStreak">
-              <span>🔥 سلسلة الأخطاء:</span>
-              <span class="num" id="hdrStreak">0 / 15</span>
+            <div class="counter-pill counter-streak" id="pillStreak" title="سلسلة الأخطاء">
+              <span class="c-ico">🔥</span>
+              <span class="c-label"> سلسلة الأخطاء:</span>
+              <span class="num" id="hdrStreak">0/15</span>
             </div>
           </div>
 
           <div class="nav-actions">
-            <button type="button" class="nav-btn is-on" id="animToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
-            <button type="button" class="nav-btn is-on" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
-            <button type="button" class="nav-btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
-            <button type="button" class="nav-btn" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="animToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn desktop-setting-btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn btn-reset-quiz" onclick="resetQuiz()" aria-label="إعادة الاختبار" title="إعادة الاختبار">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="btn-text">إعادة الاختبار</span>
+            </button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </header>
@@ -1823,38 +2187,61 @@
       <header class="top-nav" aria-label="شريط إحصائيات الاختيار من متعدد">
         <div class="top-nav-inner">
           <div class="nav-brand-group">
-            <button type="button" class="nav-btn btn-home" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+            <button type="button" class="nav-btn btn-home btn-back-hub" onclick="navigateTo('hub')" aria-label="العودة للهاب" title="العودة للهاب">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+              <span class="btn-text">العودة للهاب</span>
+            </button>
             <span class="nav-brand">أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات</span>
           </div>
 
           <div class="hud-counters">
-            <div class="counter-pill counter-blue">
-              <span>📊 التقدم:</span>
+            <div class="counter-pill counter-blue hide-mobile">
+              <span class="c-ico">📊</span>
+              <span class="c-label"> التقدم:</span>
               <span class="num" id="mcqHdrProgress">0 / 10</span>
             </div>
-            <div class="counter-pill counter-correct" id="mcqPillCorrect">
-              <span>✓ صح:</span>
+            <div class="counter-pill counter-correct" id="mcqPillCorrect" title="الإجابات الصحيحة">
+              <span class="c-ico">✓</span>
+              <span class="c-label"> صح:</span>
               <span class="num" id="mcqHdrCorrect">0</span>
             </div>
-            <div class="counter-pill counter-wrong" id="mcqPillWrong">
-              <span>✗ غلط:</span>
+            <div class="counter-pill counter-wrong" id="mcqPillWrong" title="الإجابات الخاطئة">
+              <span class="c-ico">✗</span>
+              <span class="c-label"> غلط:</span>
               <span class="num" id="mcqHdrWrong">0</span>
             </div>
-            <div class="counter-pill counter-right-streak" id="mcqPillRightStreak">
-              <span>⚡ صح متتالي:</span>
+            <div class="counter-pill counter-right-streak" id="mcqPillRightStreak" title="الصح المتتالي">
+              <span class="c-ico">⚡</span>
+              <span class="c-label"> صح متتالي:</span>
               <span class="num" id="mcqHdrRightStreak">0</span>
             </div>
-            <div class="counter-pill counter-streak" id="mcqPillStreak">
-              <span>🔥 سلسلة الأخطاء:</span>
-              <span class="num" id="mcqHdrStreak">0 / 10</span>
+            <div class="counter-pill counter-streak" id="mcqPillStreak" title="سلسلة الأخطاء">
+              <span class="c-ico">🔥</span>
+              <span class="c-label"> سلسلة الأخطاء:</span>
+              <span class="num" id="mcqHdrStreak">0/10</span>
             </div>
           </div>
 
           <div class="nav-actions">
-            <button type="button" class="nav-btn is-on" id="mcqAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
-            <button type="button" class="nav-btn is-on" id="mcqSoundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
-            <button type="button" class="nav-btn" id="mcqAutoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
-            <button type="button" class="nav-btn" onclick="resetMcqQuiz()">🔄 إعادة الاختبار</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="mcqAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="mcqSoundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn desktop-setting-btn" id="mcqAutoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn btn-reset-quiz" onclick="resetMcqQuiz()" aria-label="إعادة الاختبار" title="إعادة الاختبار">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="btn-text">إعادة الاختبار</span>
+            </button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </header>
@@ -1951,6 +2338,44 @@
         <button type="button" class="btn-big btn-coral" onclick="unlockAndReset()">🔄 إعادة الاختبار من الصفر</button>
         <button type="button" class="btn-big btn-yellow" onclick="backToHubFromLock()">🏠 العودة للهاب</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Mobile Gear Menu) -->
+  <div class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="if (event.target.id === 'settingsModal') closeSettingsModal()">
+    <div class="settings-card">
+      <div class="settings-head">
+        <h3 id="settingsModalTitle">⚙️ إعدادات الاختبار</h3>
+        <button type="button" class="settings-close-x" onclick="closeSettingsModal()" aria-label="إغلاق الإعدادات">✕</button>
+      </div>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">✨ الأنيميشن والمؤثرات</span>
+            <span class="settings-row-desc">تشغيل أو إيقاف الحركات وشخصيات السلاسل</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-on" id="modalAnimToggleBtn" onclick="toggleAnimations()">شغال ✓</button>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">🔊 المؤثرات الصوتية</span>
+            <span class="settings-row-desc">أصوات الإجابات الصحيحة والخاطئة</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-on" id="modalSoundToggleBtn" onclick="toggleSound()">شغال ✓</button>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">⏭ التنقل التلقائي</span>
+            <span class="settings-row-desc">النزول للسؤال التالي تلقائيًا بعد الحل</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-off" id="modalAutoNextBtn" onclick="toggleAutoNext()">متوقف ✕</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-big btn-yellow" style="width:100%;" onclick="closeSettingsModal()">تم</button>
     </div>
   </div>
 
@@ -2809,7 +3234,7 @@
       const pct = Math.round((solved / QUESTIONS.length) * 100);
       const mcqPct = Math.round((mcqSolved / MCQ_QUESTIONS.length) * 100);
 
-      document.getElementById('hubHdrSolved').textContent = `${totalSolved} / ${totalQuestions}`;
+      document.getElementById('hubHdrSolved').textContent = `${totalSolved}/${totalQuestions}`;
       document.getElementById('hubHdrAcc').textContent = `${acc}%`;
       document.getElementById('hubProgressText').textContent = `تمت الإجابة على ${solved} من ${QUESTIONS.length} سؤال`;
       document.getElementById('hubProgressMini').textContent = `✓ ${correctCount} · ✗ ${wrongCount}`;
@@ -2870,7 +3295,7 @@
       document.getElementById('hdrCorrect').textContent = correctCount;
       document.getElementById('hdrWrong').textContent = wrongCount;
       document.getElementById('hdrRightStreak').textContent = rightStreak;
-      document.getElementById('hdrStreak').textContent = `${wrongStreak} / 15`;
+      document.getElementById('hdrStreak').textContent = `${wrongStreak}/15`;
 
       document.getElementById('metaAnswered').textContent = answered;
       document.getElementById('metaRemaining').textContent = remaining;
@@ -2901,6 +3326,7 @@
       }
 
       applyAnimMode();
+      syncSettingsModal();
 
       const rPill = document.getElementById('pillRightStreak');
       if (rPill) {
@@ -2964,7 +3390,44 @@
         btn.classList.toggle('is-on', animOn);
         btn.classList.toggle('is-off', !animOn);
       });
+      syncSettingsModal();
     }
+
+    function syncSettingsModal() {
+      const mAnim = document.getElementById('modalAnimToggleBtn');
+      if (mAnim) {
+        mAnim.textContent = animOn ? 'شغال ✓' : 'متوقف ✕';
+        mAnim.classList.toggle('is-on', animOn);
+        mAnim.classList.toggle('is-off', !animOn);
+      }
+      const mSound = document.getElementById('modalSoundToggleBtn');
+      if (mSound) {
+        mSound.textContent = soundOn ? 'شغال ✓' : 'مكتوم ✕';
+        mSound.classList.toggle('is-on', soundOn);
+        mSound.classList.toggle('is-off', !soundOn);
+      }
+      const mAuto = document.getElementById('modalAutoNextBtn');
+      if (mAuto) {
+        mAuto.textContent = autoNext ? 'شغال ✓' : 'متوقف ✕';
+        mAuto.classList.toggle('is-on', autoNext);
+        mAuto.classList.toggle('is-off', !autoNext);
+      }
+    }
+
+    function openSettingsModal() {
+      syncSettingsModal();
+      const modal = document.getElementById('settingsModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSettingsModal();
+    });
 
     function toggleAnimations() {
       animOn = !animOn;
@@ -3517,7 +3980,7 @@
       document.getElementById('mcqHdrCorrect').textContent = mcqCorrectCount;
       document.getElementById('mcqHdrWrong').textContent = mcqWrongCount;
       document.getElementById('mcqHdrRightStreak').textContent = mcqRightStreak;
-      document.getElementById('mcqHdrStreak').textContent = `${mcqWrongStreak} / ${MCQ_QUESTIONS.length}`;
+      document.getElementById('mcqHdrStreak').textContent = `${mcqWrongStreak}/${MCQ_QUESTIONS.length}`;
 
       const rPill = document.getElementById('mcqPillRightStreak');
       if (rPill) {
