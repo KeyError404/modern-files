@@ -20,6 +20,7 @@
 
   <!-- ملف المنطق البرمجي الرئيسي -->
   <script src="js/app.js" defer></script>
+  <script src="js/last_year_exam.js" defer></script>
 </head>
 <body>
 
@@ -421,6 +422,48 @@
       </main>
     </section>
 
+    <section id="lyView" class="view-section" aria-label="امتحان السنة اللي فاتت">
+      <div class="progress-bar" id="lyProgressBar"></div>
+      <header class="top-nav">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <button type="button" class="nav-btn btn-home btn-back-hub" onclick="navigateTo('hub')" aria-label="العودة للهاب" title="العودة للهاب">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+              <span class="btn-text">العودة للهاب</span>
+            </button>
+            <span class="nav-brand">امتحان السنة اللي فاتت</span>
+          </div>
+          <div class="hud-counters"><div class="counter-pill counter-correct" id="pilllyCorrect"><span class="c-ico">✓</span><span class="c-label"> صح:</span><span class="num" id="lyCorrect">0</span></div><div class="counter-pill counter-wrong" id="pilllyWrong"><span class="c-ico">✗</span><span class="c-label"> غلط:</span><span class="num" id="lyWrong">0</span></div><div class="counter-pill counter-right-streak" id="pilllyRightStreak"><span class="c-ico">⚡</span><span class="c-label"> صح متتالي:</span><span class="num" id="lyRightStreak">0</span></div><div class="counter-pill counter-streak" id="pilllyWrongStreak"><span class="c-ico">🔥</span><span class="c-label"> سلسلة الأخطاء:</span><span class="num" id="lyWrongStreak">0</span></div></div>
+          <div class="nav-actions">
+            <button type="button" class="nav-btn btn-reset-quiz" id="lyResetBtn" aria-label="إعادة الاختبار"><span class="nav-ico">↻</span><span class="btn-text">إعادة الاختبار</span></button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="container">
+        <section class="hero">
+          <span class="hero-eyebrow">PAST EXAM · TRUE / FALSE</span>
+          <h1>أسئلة صح وغلط للامتحان السنة اللي فاتت</h1>
+          <p id="lyProgressText"></p>
+        </section>
+        <section class="toolbar-card"><div class="filter-pills" id="lyFilters"><button type="button" class="filter-pill active" data-filter="all">الكل (30)</button><button type="button" class="filter-pill" data-filter="unanswered">لم تُحل</button><button type="button" class="filter-pill" data-filter="right">إجابات صحيحة</button><button type="button" class="filter-pill" data-filter="wrong">إجابات خاطئة</button></div></section>
+        <section class="questions-list" id="lyList"></section>
+        <section class="summary-card" id="lySummary" style="display:none;">
+          <h2 id="lySummaryTitle"></h2>
+          <p id="lySummaryText"></p>
+          <button type="button" class="btn-big btn-yellow" id="lyAgainBtn">🔄 إعادة الاختبار</button>
+        </section>
+      </main>
+    </section>
+
   </div><!-- END #pageWrapper -->
 
   <!-- ============================================================
@@ -526,27 +569,6 @@
     </div>
   </div>
 
-<div class="ly-modal" id="lySettingsModal" aria-hidden="true">
-  <div class="ly-modal-card" role="dialog" aria-modal="true" aria-labelledby="lyModalTitle">
-    <div class="ly-modal-head">
-      <h3 id="lyModalTitle">إعدادات الامتحان</h3>
-      <button type="button" class="ly-icon-btn" id="lyCloseModal" aria-label="إغلاق">✕</button>
-    </div>
-    <label class="ly-toggle-row">
-      <span>تشغيل الأنيميشن والمؤثرات</span>
-      <input type="checkbox" id="lyToggleAnim" checked>
-    </label>
-    <label class="ly-toggle-row">
-      <span>تشغيل المؤثرات الصوتية</span>
-      <input type="checkbox" id="lyToggleSound" checked>
-    </label>
-    <label class="ly-toggle-row">
-      <span>الانتقال التلقائي للسؤال التالي</span>
-      <input type="checkbox" id="lyToggleScroll" checked>
-    </label>
-  </div>
-</div>
 
-<section class="ly-view" id="lastYearView" aria-label="أسئلة صح وغلط للامتحان السنة اللي فاتت">   <header class="ly-header">     <div class="ly-header-inner">       <button type="button" class="ly-back-btn" id="lyBackBtn" aria-label="العودة للهاب">         <span class="ly-back-arrow">←</span>         <span class="ly-back-text">العودة للهاب</span>       </button>        <div class="ly-counters">         <span class="ly-stat ly-stat-ok" title="الإجابات الصحيحة">✓ <b id="lyCorrect">0</b></span>         <span class="ly-stat ly-stat-err" title="الإجابات الخاطئة">✗ <b id="lyWrong">0</b></span>         <span class="ly-stat ly-stat-rs" title="الصح المتتالي">⚡ <b id="lyRightStreak">0</b></span>         <span class="ly-stat ly-stat-ws" title="سلسلة الأخطاء">🔥 <b id="lyWrongStreak">0</b></span>       </div>        <div class="ly-header-actions">         <button type="button" class="ly-icon-btn" id="lyResetBtn" title="إعادة الاختبار" aria-label="إعادة الاختبار">↻</button>         <button type="button" class="ly-icon-btn" id="lySettingsBtn" title="الإعدادات" aria-label="الإعدادات">⚙️</button>       </div>     </div>     <div class="ly-progress-track">       <div class="ly-progress-fill" id="lyProgressFill"></div>     </div>   </header>    <main class="ly-container">     <div class="ly-hero">       <span class="ly-hero-eyebrow">Past Exam · True / False</span>       <h1 class="ly-hero-title">أسئلة صح وغلط للامتحان السنة اللي فاتت</h1>       <div class="ly-toolbar">         <span class="ly-progress-text" id="lyProgressText">تمت الإجابة على 0 من 30 سؤال</span>         <div class="ly-filters" role="group" aria-label="تصفية الأسئلة">           <button type="button" class="ly-filter-btn is-active" data-filter="all">الكل (30)</button>           <button type="button" class="ly-filter-btn" data-filter="wrong">الأخطاء فقط</button>           <button type="button" class="ly-filter-btn" data-filter="unanswered">لم يُجب</button>         </div>       </div>     </div>      <div id="lyList" class="ly-list"></div>     <div id="lySummary" class="ly-summary" hidden></div>   </main> </section>  <script src="./js/last_year_exam.js"></script>
 </body>
 </html>
