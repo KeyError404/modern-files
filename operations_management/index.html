@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Management Hub — إدارة الإنتاج والعمليات</title>
+
+  <!-- الخطوط الخارجية ومكتبات الأنيميشن والمؤثرات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Mono:wght@500;700&family=Marhey:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- ملف التنسيقات الرئيسي -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- مكتبات الجافاسكربت الخارجية -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <!-- ملف المنطق البرمجي الرئيسي -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <div id="pageWrapper">
+
+    <!-- ============================================================
+         VIEW 1: الصفحة الرئيسية (#hubView) — ظاهرة افتراضيًا
+    ============================================================ -->
+    <section id="hubView" class="view-section active-view" aria-label="الصفحة الرئيسية — إدارة الإنتاج والعمليات">
+      <header class="top-nav" aria-label="شريط الصفحة الرئيسية">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <span class="nav-brand">إدارة الإنتاج والعمليات</span>
+            <span class="nav-brand-en">Operations Management Hub</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-blue" title="إجمالي الأسئلة المحلولة">
+              <span class="c-ico">📊</span>
+              <span class="c-label"> المحلول:</span>
+              <span class="num" id="hubHdrSolved">0/92</span>
+            </div>
+            <div class="counter-pill counter-correct" title="نسبة الدقة">
+              <span class="c-ico">🎯</span>
+              <span class="c-label"> الدقة:</span>
+              <span class="num" id="hubHdrAcc">0%</span>
+            </div>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="hubAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="hub-container">
+        <!-- رسالة خطأ احتياطية في حالة فشل تحميل ملف JSON (مثلاً عند الفتح المباشر بدون سيرفر محلي) -->
+        <div class="load-error-box" id="dataErrorBanner" role="alert"></div>
+
+        <section class="hub-hero">
+          <div class="hub-hero-text">
+            <span class="hub-eyebrow">OPERATIONS MANAGEMENT HUB</span>
+            <h1>إدارة الإنتاج والعمليات</h1>
+            <p>اختر الاختبار الذي تريد البدء به: أسئلة <strong>صح وغلط (82 سؤال)</strong> أو أسئلة <strong>الاختيار من متعدد (10 أسئلة)</strong> مع حفظ تلقائي لتقدمك وتصحيح فوري.</p>
+          </div>
+          <div class="hub-hero-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="110" height="110" xmlns="http://www.w3.org/2000/svg">
+              <g class="hub-gear-spin" style="transform-origin:60px 60px;">
+                <path d="M52 12h16l4 13a36 36 0 0 1 11 5l12-7 11 11-7 12a36 36 0 0 1 5 11l13 4v16l-13 4a36 36 0 0 1-5 11l7 12-11 11-12-7a36 36 0 0 1-11 5l-4 13H52l-4-13a36 36 0 0 1-11-5l-12 7-11-11 7-12a36 36 0 0 1-5-11L3 68V52l13-4a36 36 0 0 1 5-11l-7-12 11-11 12 7a36 36 0 0 1 11-5z" fill="#ffe66d" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+              </g>
+              <circle cx="60" cy="60" r="22" fill="#14213d" stroke="#111" stroke-width="4"/>
+              <circle cx="60" cy="60" r="9" fill="#d13f2c" stroke="#111" stroke-width="3"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- شبكة البطاقات الرئيسية -->
+        <div class="hub-cards-grid">
+          <!-- البطاقة الأولى: صح وغلط -->
+          <div class="hub-card-wrap">
+            <article class="hub-main-card" id="hubQuizCard" role="button" tabindex="0" aria-label="فتح أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات">
+              <div class="card-shine"></div>
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-tag">تفاعلي · 82 سؤال</span>
+                  <span class="status-badge" id="hubCardStatus">
+                    <span class="pulse-dot"></span>
+                    <span id="hubCardStatusText">جاهز للبدء</span>
+                  </span>
+                </div>
+
+                <div class="card-head-row">
+                  <div class="card-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="10" y="10" width="52" height="60" rx="10" fill="#fffdf0" stroke="#111" stroke-width="4"/>
+                      <rect x="24" y="4" width="24" height="12" rx="4" fill="#14213d" stroke="#111" stroke-width="3"/>
+                      <path d="M22 30l6 6 12-12" fill="none" stroke="#1b6b46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="45" y1="30" x2="54" y2="30" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M22 47l12 12M34 47L22 59" fill="none" stroke="#d13f2c" stroke-width="5" stroke-linecap="round"/>
+                      <line x1="45" y1="53" x2="54" y2="53" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="62" cy="58" r="14" fill="#14213d" stroke="#111" stroke-width="3.5"/>
+                      <circle cx="62" cy="58" r="5" fill="#ffe66d"/>
+                    </svg>
+                  </div>
+                  <div class="card-title-wrap">
+                    <h2>أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</h2>
+                    <p>بنك الأسئلة النظري الكامل مع عدّادات فورية، تنبيهات المراجعة، وسلسلة أنيميشن وشخصيات كرتونية مضحكة عند الأخطاء أو الإجابات الصحيحة المتتالية.</p>
+                  </div>
+                </div>
+
+                <div class="feature-chips">
+                  <span class="feature-chip">82 سؤال نظري</span>
+                  <span class="feature-chip">تحدي الأخطاء (3 → 15)</span>
+                  <span class="feature-chip">سلسلة الصح (4 → 50)</span>
+                  <span class="feature-chip">مؤثرات صوتية</span>
+                  <span class="feature-chip">قفل عند 15 خطأ</span>
+                </div>
+
+                <div class="card-progress-box">
+                  <div class="card-progress-top">
+                    <span id="hubProgressText">تمت الإجابة على 0 من 82 سؤال</span>
+                    <span id="hubProgressMini" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--sub-teal);">✓ 0 · ✗ 0</span>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-fill" id="hubMiniFill"></div>
+                  </div>
+                </div>
+
+                <div class="card-cta-bar">
+                  <span id="hubCtaText">ابدأ الاختبار الآن</span>
+                  <span class="cta-arrow">←</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- البطاقة الثانية: اختيار من متعدد -->
+          <div class="hub-card-wrap">
+            <article class="hub-main-card card-mcq" id="hubMcqCard" role="button" tabindex="0" aria-label="فتح أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات">
+              <div class="card-shine"></div>
+              <div class="card-stripe"></div>
+              <div class="card-body">
+                <div class="card-top-meta">
+                  <span class="card-tag">10 أسئلة · أ / ب / ج / د</span>
+                  <span class="status-badge in-progress" id="hubMcqStatus">
+                    <span class="pulse-dot"></span>
+                    <span id="hubMcqStatusText">جاهز للبدء</span>
+                  </span>
+                </div>
+
+                <div class="card-head-row">
+                  <div class="card-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="8" y="10" width="64" height="60" rx="12" fill="#fffdf0" stroke="#111" stroke-width="4"/>
+                      <circle cx="24" cy="28" r="6" fill="#1d4e89" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="28" x2="60" y2="28" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="24" cy="43" r="6" fill="#1b6b46" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="43" x2="58" y2="43" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="24" cy="58" r="6" fill="#ffe66d" stroke="#111" stroke-width="2.5"/>
+                      <line x1="36" y1="58" x2="52" y2="58" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="card-title-wrap">
+                    <div class="card-subtitle-small">السؤال الثاني: اختر الإجابة الصحيحة</div>
+                    <h2>أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات</h2>
+                    <p>اختبار تفاعلي من 10 أسئلة (أ / ب / ج / د) بتصحيح فوري، أصوات، ومؤثرات الأخطاء المتتالية.</p>
+                  </div>
+                </div>
+
+                <div class="feature-chips">
+                  <span class="feature-chip">10 أسئلة اختاري</span>
+                  <span class="feature-chip">أ / ب / ج / د</span>
+                  <span class="feature-chip">تصحيح فوري</span>
+                  <span class="feature-chip">حفظ تلقائي</span>
+                  <span class="feature-chip">أنيميشن الأخطاء</span>
+                </div>
+
+                <div class="card-progress-box">
+                  <div class="card-progress-top">
+                    <span id="hubMcqProgressText">تمت الإجابة على 0 من 10 أسئلة</span>
+                    <span id="hubMcqProgressMini" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-blue);">✓ 0 · ✗ 0</span>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-fill" id="hubMcqMiniFill"></div>
+                  </div>
+                </div>
+
+                <div class="card-cta-bar">
+                  <span id="hubMcqCtaText">ابدأ الاختبار الاختاري الآن</span>
+                  <span class="cta-arrow">←</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="hub-closing">
+          يتم حفظ إجاباتك وإحصائياتك تلقائيًا داخل المتصفح — اضغط على أي بطاقة للبدء واستعد لامتحان <strong>إدارة الإنتاج والعمليات</strong>!
+        </footer>
+      </main>
+    </section>
+
+    <!-- ============================================================
+         VIEW 2: صفحة اختبار صح وغلط (#quizView)
+    ============================================================ -->
+    <section id="quizView" class="view-section" aria-label="صفحة الاختبار">
+      <div class="progress-bar" id="progressBar"></div>
+
+      <header class="top-nav" aria-label="شريط الإحصائيات والتحكم">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <button type="button" class="nav-btn btn-home btn-back-hub" onclick="navigateTo('hub')" aria-label="العودة للهاب" title="العودة للهاب">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+              <span class="btn-text">العودة للهاب</span>
+            </button>
+            <span class="nav-brand">أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-correct" id="pillCorrect" title="الإجابات الصحيحة">
+              <span class="c-ico">✓</span>
+              <span class="c-label"> صح:</span>
+              <span class="num" id="hdrCorrect">0</span>
+            </div>
+            <div class="counter-pill counter-wrong" id="pillWrong" title="الإجابات الخاطئة">
+              <span class="c-ico">✗</span>
+              <span class="c-label"> غلط:</span>
+              <span class="num" id="hdrWrong">0</span>
+            </div>
+            <div class="counter-pill counter-right-streak" id="pillRightStreak" title="الصح المتتالي">
+              <span class="c-ico">⚡</span>
+              <span class="c-label"> صح متتالي:</span>
+              <span class="num" id="hdrRightStreak">0</span>
+            </div>
+            <div class="counter-pill counter-streak" id="pillStreak" title="سلسلة الأخطاء">
+              <span class="c-ico">🔥</span>
+              <span class="c-label"> سلسلة الأخطاء:</span>
+              <span class="num" id="hdrStreak">0/15</span>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="animToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn desktop-setting-btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn btn-reset-quiz" onclick="resetQuiz()" aria-label="إعادة الاختبار" title="إعادة الاختبار">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="btn-text">إعادة الاختبار</span>
+            </button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container" id="quizTop">
+        <section class="hero">
+          <span class="hero-eyebrow">OPERATIONS MANAGEMENT QUIZ</span>
+          <h1>أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</h1>
+
+          <div class="hero-meta-grid">
+            <div class="meta-chip"><span>إجمالي الأسئلة</span><strong id="metaTotal">82</strong></div>
+            <div class="meta-chip" style="background: var(--accent-blue-soft);"><span>أُجيب عنها</span><strong id="metaAnswered">0</strong></div>
+            <div class="meta-chip" style="background: var(--note-yellow);"><span>المتبقي</span><strong id="metaRemaining">82</strong></div>
+            <div class="meta-chip" style="background: var(--accent-green-soft);"><span>أعلى سلسلة إجابات صحيحة</span><strong id="metaMaxRightStreak">0</strong></div>
+            <div class="meta-chip" style="background: var(--accent-coral-soft);"><span>أعلى سلسلة أخطاء متتالية</span><strong id="metaMaxStreak">0</strong></div>
+          </div>
+        </section>
+
+        <section class="toolbar-card" aria-label="أدوات التصفية والبحث">
+          <div class="toolbar-top">
+            <div class="filter-pills" id="filterPills">
+              <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all')">الكل (<span id="fAll">82</span>)</button>
+              <button type="button" class="filter-pill" data-filter="unanswered" onclick="setFilter('unanswered')">لم تُحل (<span id="fUnanswered">82</span>)</button>
+              <button type="button" class="filter-pill" data-filter="right" onclick="setFilter('right')">إجابات صحيحة (<span id="fRight">0</span>)</button>
+              <button type="button" class="filter-pill" data-filter="wrong" onclick="setFilter('wrong')">إجابات خاطئة (<span id="fWrong">0</span>)</button>
+            </div>
+            <button type="button" class="jump-btn" onclick="jumpToFirstUnanswered()">⬇ اذهب لأول سؤال لم يُحل</button>
+          </div>
+          <div class="search-row">
+            <input type="search" class="search-input" id="searchInput" placeholder="ابحث في الأسئلة (مثل: المطاعم، التغذية العكسية، س17...)">
+          </div>
+        </section>
+
+        <section class="questions-list" id="questionsList" aria-label="قائمة الأسئلة"></section>
+
+        <section class="summary-card" id="summaryCard">
+          <h2 id="summaryTitle">ملخص نتيجتك في الاختبار</h2>
+          <p id="summarySubtitle">أجب عن جميع الأسئلة الـ 82 ليظهر تقييمك النهائي الكوميدي!</p>
+          <div class="summary-stats">
+            <div class="summary-stat"><span>النتيجة</span><strong id="sumScore">0 / 82</strong></div>
+            <div class="summary-stat"><span>النسبة المئوية</span><strong id="sumPct">0%</strong></div>
+            <div class="summary-stat"><span>أخطاءك الكلية</span><strong id="sumWrong">0</strong></div>
+            <div class="summary-stat"><span>أعلى سلسلة أخطاء</span><strong id="sumMaxStreak">0</strong></div>
+          </div>
+          <button type="button" class="btn-big btn-yellow" onclick="resetQuiz()">🔄 إعادة الاختبار من البداية</button>
+        </section>
+      </main>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: صفحة الاختيار من متعدد (#mcqView)
+    ============================================================ -->
+    <section id="mcqView" class="view-section" aria-label="صفحة الاختبار الاختياري">
+      <div class="progress-bar" id="mcqProgressBar"></div>
+
+      <header class="top-nav" aria-label="شريط إحصائيات الاختيار من متعدد">
+        <div class="top-nav-inner">
+          <div class="nav-brand-group">
+            <button type="button" class="nav-btn btn-home btn-back-hub" onclick="navigateTo('hub')" aria-label="العودة للهاب" title="العودة للهاب">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+              <span class="btn-text">العودة للهاب</span>
+            </button>
+            <span class="nav-brand">أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات</span>
+          </div>
+
+          <div class="hud-counters">
+            <div class="counter-pill counter-blue hide-mobile">
+              <span class="c-ico">📊</span>
+              <span class="c-label"> التقدم:</span>
+              <span class="num" id="mcqHdrProgress">0 / 10</span>
+            </div>
+            <div class="counter-pill counter-correct" id="mcqPillCorrect" title="الإجابات الصحيحة">
+              <span class="c-ico">✓</span>
+              <span class="c-label"> صح:</span>
+              <span class="num" id="mcqHdrCorrect">0</span>
+            </div>
+            <div class="counter-pill counter-wrong" id="mcqPillWrong" title="الإجابات الخاطئة">
+              <span class="c-ico">✗</span>
+              <span class="c-label"> غلط:</span>
+              <span class="num" id="mcqHdrWrong">0</span>
+            </div>
+            <div class="counter-pill counter-right-streak" id="mcqPillRightStreak" title="الصح المتتالي">
+              <span class="c-ico">⚡</span>
+              <span class="c-label"> صح متتالي:</span>
+              <span class="num" id="mcqHdrRightStreak">0</span>
+            </div>
+            <div class="counter-pill counter-streak" id="mcqPillStreak" title="سلسلة الأخطاء">
+              <span class="c-ico">🔥</span>
+              <span class="c-label"> سلسلة الأخطاء:</span>
+              <span class="num" id="mcqHdrStreak">0/10</span>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="mcqAnimToggleBtn" onclick="toggleAnimations()">✨ الأنيميشن: شغال</button>
+            <button type="button" class="nav-btn is-on desktop-setting-btn" id="mcqSoundToggleBtn" onclick="toggleSound()">🔊 الصوت: شغال</button>
+            <button type="button" class="nav-btn desktop-setting-btn" id="mcqAutoNextBtn" onclick="toggleAutoNext()">⏭ التنقل التلقائي: متوقف</button>
+            <button type="button" class="nav-btn btn-reset-quiz" onclick="resetMcqQuiz()" aria-label="إعادة الاختبار" title="إعادة الاختبار">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="btn-text">إعادة الاختبار</span>
+            </button>
+            <button type="button" class="nav-btn btn-settings-gear" onclick="openSettingsModal()" aria-label="الإعدادات" title="الإعدادات">
+              <svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container" id="mcqTop">
+        <section class="hero">
+          <span class="hero-eyebrow">MULTIPLE CHOICE QUIZ · 10 Q</span>
+          <h1>السؤال الثاني : اختار الاجابة الصحيحة من بين الاقواس لكل عبارة من العبارات الاتية</h1>
+          <p>
+            اختر الإجابة الصحيحة من بين الخيارات <strong>(أ، ب، ج، د)</strong> لكل سؤال — وهتظهرلك النتيجة فورًا مع مؤثرات صوتية و<strong>سلسلة أنيميشن الأخطاء المتتالية</strong> عند 3 و5 و7 و10 أخطاء!
+          </p>
+        </section>
+
+        <section class="questions-list" id="mcqQuestionsList" aria-label="قائمة أسئلة الاختيار من متعدد"></section>
+
+        <section class="summary-card" id="mcqSummaryCard" style="display:none;">
+          <h2 id="mcqSummaryTitle">نتيجتك في الاختيار من متعدد</h2>
+          <p id="mcqSummarySubtitle">أحسنت! تم الانتهاء من جميع الأسئلة الـ 10.</p>
+          <div class="summary-stats">
+            <div class="summary-stat"><span>الدرجة</span><strong id="mcqSumScore">0 / 10</strong></div>
+            <div class="summary-stat"><span>النسبة المئوية</span><strong id="mcqSumPct">0%</strong></div>
+            <div class="summary-stat"><span>الإجابات الصحيحة</span><strong id="mcqSumCorrect" style="color:var(--accent-green);">0</strong></div>
+            <div class="summary-stat"><span>الإجابات الخاطئة</span><strong id="mcqSumWrong" style="color:var(--accent-coral);">0</strong></div>
+          </div>
+          <div class="lock-actions">
+            <button type="button" class="btn-big btn-yellow" onclick="resetMcqQuiz()">🔄 إعادة الاختبار</button>
+            <button type="button" class="btn-big btn-white" onclick="navigateTo('hub')">🏠 العودة للهاب</button>
+          </div>
+        </section>
+      </main>
+    </section>
+
+  </div><!-- END #pageWrapper -->
+
+  <!-- ============================================================
+       النوافذ والطبقات العائمة — أبناء مباشرين لـ <body>
+  ============================================================ -->
+
+  <!-- ستارة الانتقال السينمائي -->
+  <div class="transition-curtain" id="transitionCurtain" aria-hidden="true">
+    <div class="curtain-strip strip-1"></div>
+    <div class="curtain-strip strip-2"></div>
+    <div class="curtain-strip strip-3"></div>
+    <div class="curtain-label-wrap" id="curtainLabelWrap">
+      <div class="curtain-pill">
+        <span class="curtain-spinner"></span>
+        <span id="curtainText">جارٍ فتح: أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- فلاش المستوى 15 -->
+  <div class="fx-flash" id="fxFlash"></div>
+
+  <!-- نافذة سلاسل الصح والأخطاء -->
+  <div class="streak-overlay" id="streakOverlay" role="dialog" aria-modal="true">
+    <div class="overlay-backdrop"></div>
+    <div class="fx-rays" id="fxRays"></div>
+    <div class="fx-siren" id="fxSiren"></div>
+    <div class="fx-fire-border" id="fxFireBorder"></div>
+    <div class="fx-bursts" id="fxBursts"></div>
+
+    <div class="overlay-card" id="overlayCard">
+      <div class="overlay-badge" id="overlayBadge">3 أخطاء متتالية</div>
+      <div class="overlay-mascot" id="overlayMascot"></div>
+      <div class="overlay-title" id="overlayTitle">اهدى ياملك وركز</div>
+      <div class="overlay-sub" id="overlaySub"></div>
+      <button type="button" class="btn-big btn-coral" id="overlayCloseBtn" onclick="closeStreakOverlay()">حاضر هركز!</button>
+    </div>
+  </div>
+
+  <!-- شاشة قفل الاختبار (15 خطأ متتالي) -->
+  <div class="lock-overlay" id="lockOverlay" role="alertdialog" aria-modal="true">
+    <div class="lock-card" id="lockCard">
+      <div class="padlock-wrap">
+        <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 28 46 L 28 30 C 28 14, 72 14, 72 30 L 72 46" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 28 46 L 28 30 C 28 14, 72 14, 72 30 L 72 46" fill="none" stroke="#c8d1dc" stroke-width="5" stroke-linecap="round"/>
+          <rect x="14" y="44" width="72" height="58" rx="14" fill="#ffe66d" stroke="#111" stroke-width="4"/>
+          <circle cx="50" cy="68" r="9" fill="#14213d"/>
+          <path d="M 46 72 L 43 88 L 57 88 L 54 72 Z" fill="#14213d"/>
+        </svg>
+      </div>
+      <div class="overlay-badge" style="background: var(--accent-coral);">⛔ 15 خطأ متتالي · تم قفل الاختبار</div>
+      <div class="overlay-mascot" style="height: 145px;" id="lockMascot"></div>
+      <h2 class="overlay-title" style="margin-bottom: 6px;">وربنا منتا مكمل!</h2>
+      <p class="overlay-sub" style="margin-bottom: 10px;">تم قفل الصفحة عليك 😂 روح افتح الملزمة وتعالى!</p>
+      <div class="lock-stats">
+        <div class="lock-stat"><span>صح</span><strong id="lockCorrect" style="color:var(--accent-green);">0</strong></div>
+        <div class="lock-stat"><span>غلط</span><strong id="lockWrong" style="color:var(--accent-coral);">0</strong></div>
+        <div class="lock-stat"><span>أعلى سلسلة</span><strong id="lockStreak">15</strong></div>
+      </div>
+      <div class="lock-actions">
+        <button type="button" class="btn-big btn-coral" onclick="unlockAndReset()">🔄 إعادة الاختبار من الصفر</button>
+        <button type="button" class="btn-big btn-yellow" onclick="backToHubFromLock()">🏠 العودة للهاب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات للموبايل -->
+  <div class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="if (event.target.id === 'settingsModal') closeSettingsModal()">
+    <div class="settings-card">
+      <div class="settings-head">
+        <h3 id="settingsModalTitle">⚙️ إعدادات الاختبار</h3>
+        <button type="button" class="settings-close-x" onclick="closeSettingsModal()" aria-label="إغلاق الإعدادات">✕</button>
+      </div>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">✨ الأنيميشن والمؤثرات</span>
+            <span class="settings-row-desc">تشغيل أو إيقاف الحركات وشخصيات السلاسل</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-on" id="modalAnimToggleBtn" onclick="toggleAnimations()">شغال ✓</button>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">🔊 المؤثرات الصوتية</span>
+            <span class="settings-row-desc">أصوات الإجابات الصحيحة والخاطئة</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-on" id="modalSoundToggleBtn" onclick="toggleSound()">شغال ✓</button>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">⏭ التنقل التلقائي</span>
+            <span class="settings-row-desc">النزول للسؤال التالي تلقائيًا بعد الحل</span>
+          </div>
+          <button type="button" class="settings-toggle-btn is-off" id="modalAutoNextBtn" onclick="toggleAutoNext()">متوقف ✕</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-big btn-yellow" style="width:100%;" onclick="closeSettingsModal()">تم</button>
+    </div>
+  </div>
+
+</body>
+</html>
