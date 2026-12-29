@@ -2393,3 +2393,19 @@ height: 15px;
   .ly-q-btns { width: 100%; }
   .ly-ans-btn { flex: 1; text-align: center; }
 }
+/* ===== هيدر الموبايل ===== */
+@media (max-width: 768px) {
+  #hubView .top-nav-inner { gap: 8px; }
+  #hubView .nav-brand-group { flex: 1; }
+  #hubView .nav-brand { max-width: 100%; font-size: clamp(0.66rem, 3.2vw, 0.85rem); white-space: nowrap; }
+  #hubView .hud-counters { flex: 0 0 auto; }
+
+  :is(#quizView, #mcqView, #lyView) .top-nav-inner { flex-wrap: wrap; row-gap: 7px; }
+  :is(#quizView, #mcqView, #lyView) .nav-brand { display: none; }
+  :is(#quizView, #mcqView, #lyView) .nav-actions { order: 2; gap: 8px; }
+  :is(#quizView, #mcqView, #lyView) .hud-counters {
+    order: 3; flex: 0 0 100%;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  :is(#quizView, #mcqView, #lyView) .counter-pill { justify-content: center; min-height: 30px; }
+}
