@@ -789,6 +789,8 @@ function setActiveViewInstant(viewName) {
   const hub = document.getElementById('hubView');
   const quiz = document.getElementById('quizView');
   const mcq = document.getElementById('mcqView');
+  const ly = document.getElementById('lyView');
+  ly.classList.remove('active-view');
   hub.classList.remove('active-view');
   quiz.classList.remove('active-view');
   mcq.classList.remove('active-view');
@@ -804,6 +806,10 @@ function setActiveViewInstant(viewName) {
     if (location.hash !== '#mcq') history.replaceState(null, '', '#mcq');
     updateMcqHUD();
     renderMcqQuestions();
+  } else if (viewName === 'ly') {
+    ly.classList.add('active-view');
+    if (location.hash !== '#ly') history.replaceState(null, '', '#ly');
+    window.renderLy?.();
   } else {
     hub.classList.add('active-view');
     if (location.hash !== '#hub') history.replaceState(null, '', '#hub');
@@ -820,7 +826,9 @@ function navigateTo(viewName) {
   const strips = curtain.querySelectorAll('.curtain-strip');
   const labelWrap = document.getElementById('curtainLabelWrap');
   const labelText = document.getElementById('curtainText');
-  labelText.textContent = viewName === 'quiz'
+  labelText.textContent = viewName === 'ly'
+    ? 'جارٍ فتح: امتحان السنة اللي فاتت'
+    : viewName === 'quiz'
     ? 'جارٍ فتح: أسئلة صح وغلط لمادة إدارة الإنتاج والعمليات'
     : viewName === 'mcq'
       ? 'جارٍ فتح: أسئلة اختيار من متعدد لمادة إدارة الإنتاج والعمليات'
@@ -1538,6 +1546,8 @@ async function initApp() {
       setActiveViewInstant('quiz');
     } else if (location.hash === '#mcq') {
       setActiveViewInstant('mcq');
+    } else if (location.hash === '#ly') {
+      setActiveViewInstant('ly');
     } else {
       setActiveViewInstant('hub');
     }
